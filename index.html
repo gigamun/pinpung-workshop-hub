@@ -917,12 +917,36 @@ h1 .th,.prompt pre[lang="th"]{font-family:"Anuphan",var(--font)}
 .role-row button:focus-visible{outline:3px solid #DB184C;outline-offset:2px}
 .role-out{min-height:1.6em;color:#444;margin:6px 0 0}
 a.ex.rec{outline:3px solid #DB184C;outline-offset:3px}
-a.ex .rec-tag{display:none;position:absolute;top:10px;right:12px;font-size:12px;font-weight:700;color:#fff;background:#DB184C;border-radius:999px;padding:2px 10px}
+a.ex .rec-tag{display:none;position:absolute;top:-10px;right:12px;font-size:11.5px;font-weight:700;color:#fff;background:#DB184C;border-radius:999px;padding:1px 9px;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 a.ex.rec .rec-tag{display:inline-block}
 a.ex{position:relative}
+/* compact 3-section case cards + solution badges */
+.tier-sub{margin:22px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.tier-sub h3{margin:0;font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.tier-sub h3 small{font-weight:500;font-size:12.5px;color:var(--ink-soft)}
+.tier-sub span{font-size:13px;color:var(--ink-soft)}
+.grid-compact{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+a.ex.ex-compact{padding:12px 14px;border-radius:12px;gap:5px;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));box-shadow:0 2px 8px -6px rgba(0,0,0,.25)}
+a.ex.ex-compact:hover{border-color:var(--c,var(--red));background:var(--paper);transform:translateY(-2px);box-shadow:0 6px 16px -10px color-mix(in srgb,var(--c,var(--red)) 45%,transparent)}
+.ex-compact .ex-top{gap:6px;align-items:center}
+.ex-compact .ex-code{font-size:20px;color:var(--c,var(--red));line-height:1.1}
+.ex-compact .ex-min{margin-left:auto;font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.ex-compact h3{font-size:15.5px;line-height:1.3;margin:2px 0 0}
+.ex-compact p{font-size:13px;line-height:1.4;margin:0}
+a.ex.ex-warmup{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:11px 16px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--ink-soft);box-shadow:none}
+a.ex.ex-warmup:hover{border-color:var(--ink);background:var(--paper)}
+.ex-warmup .ex-code{font-size:18px;color:var(--ink);line-height:1}
+.ex-warmup-body{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;flex:1;min-width:200px}
+.ex-warmup-body h3{font-size:15px;margin:0}
+.ex-warmup-body p{font-size:13px;margin:0;color:var(--ink-soft)}
+.ex-warmup-meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-left:auto}
+.ex-warmup-go{font-weight:600;color:var(--ink)}
+.sol-i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:var(--c,var(--ink-soft));color:#fff;font-style:normal;font-weight:800;font-size:11px;flex:none;line-height:1}
+.pw-sE .sol-i,.pw-sE.sol-b i{color:var(--paper)}
+.sol-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--c) 11%,var(--paper));padding:2px 8px 2px 3px;border-radius:999px;line-height:1.25}
 
 /* team workflow (from the proposal) */
-.pw-sec{--pwA:#c4122f;--pwB:#5f70d0;--pwC:#7aa51e;--pwD:#12a0c0;--pwF:#e0589b;--pwX:#9a9a9a}
+:root{--pwA:#c4122f;--pwB:#5f70d0;--pwC:#7aa51e;--pwD:#12a0c0;--pwF:#e0589b;--pwX:#9a9a9a}
 #sec-wf,#sec-setup,#sec-gloss,#sec-roles,#tier-agency{scroll-margin-top:calc(var(--topH,56px) + 16px)}
 .pw-sA{--c:var(--pwA)}.pw-sB{--c:var(--pwB)}.pw-sC{--c:var(--pwC)}.pw-sD{--c:var(--pwD)}.pw-sE{--c:var(--ink)}.pw-sF{--c:var(--pwF)}.pw-sx{--c:var(--pwX)}
 .pw-legend{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:0 0 22px}
@@ -946,19 +970,28 @@ a.ex{position:relative}
 /* issues -> cases */
 #sec-issues{scroll-margin-top:calc(var(--topH,56px) + 16px)}
 .pi-sec{margin-top:40px}
+.pi-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.pi-head h2{margin:0}
+.pi-head .h2-sub{margin:4px 0 0}
+.wf-pivot{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);white-space:nowrap}
+.wf-pivot:hover{border-color:var(--ink)}
 .pi-list{border-top:1px solid var(--line)}
-.pi-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pi-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
 .pi-t h3{font-size:16px;font-weight:600;margin:0 0 2px}
 .pi-t p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.55}
 .pi-c{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
-.pi-case{display:inline-flex;align-items:baseline;gap:8px;padding:7px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px}
-.pi-case b{font-family:var(--display);color:var(--red)}
+.pi-case{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:8px;text-decoration:none;color:var(--ink);font-size:13.5px}
+.pi-case b{font-family:var(--display);color:var(--c,var(--red))}
 .pi-case small{color:var(--ink-soft);font-size:12px}
-.pi-case:hover{border-color:var(--ink)}
+.pi-case:hover{border-color:var(--c,var(--ink))}
 .pi-out{font-size:13px;color:var(--ink-soft);align-self:center}
 .pi-else .pi-t h3{color:var(--ink-soft)}
-.case-hero .fixes{margin:12px 0 0;font-size:14px;opacity:.88}
+.case-hero .fixes{margin:12px 0 0;font-size:14px;opacity:.95;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
 .case-hero .fixes b{margin-right:8px}
+.sol-b{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12.5px;font-weight:600;margin-right:10px}
+.sol-b i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:var(--c);color:#fff;font-style:normal;font-weight:800;font-size:11px}
+.wf-back{display:inline-block;margin-left:10px;font-size:12.5px;font-weight:600;color:inherit;opacity:.92;text-decoration:underline;text-underline-offset:2px}
+.wf-back:hover{opacity:1}
 @media (max-width:700px){.pi-row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -999,6 +1032,8 @@ const CASES = [
  {
   "id": "p0",
   "tier": "agency",
+  "group": "warmup",
+  "sol": null,
   "order": 0,
   "code": "P0",
   "title": "Pick Up Where You Left Off",
@@ -1120,6 +1155,8 @@ const CASES = [
  {
   "id": "p1",
   "tier": "agency",
+  "group": "practice",
+  "sol": "A",
   "order": 1,
   "code": "P1",
   "title": "Tracking Sheet to Report",
@@ -1371,7 +1408,7 @@ const CASES = [
     "คำสั่งเดียวที่อัปเดตทั้งชีตและ Dashboard เมื่อข้อมูลสัปดาห์ใหม่มา"
    ]
   },
-  "fixes": "<b>แก้ปัญหา</b>ข้อมูลอยู่หลายที่ (งาน 2, 3, 13, 14, 15, 17, 20) · งานซ้ำที่ต้องทำเอง (งาน 14, 16)",
+  "fixes": "<span class=\"sol-b pw-sA\"><i>A</i>Campaign Tracking</span><b>แก้ปัญหา</b>ข้อมูลอยู่หลายที่ (งาน 2, 3, 13, 14, 15, 17, 20) · งานซ้ำที่ต้องทำเอง (งาน 14, 16)<a class=\"wf-back\" href=\"#sec-wf\">↑ ดูใน Workflow</a>",
   "system": {
    "flow": "<div class=\"pl\" style=\"--n:4;--l:3\"><div class=\"pl-h\"></div><div class=\"pl-lab you\">คนทำ</div><div class=\"pl-lab claude\">Claude</div><div class=\"pl-lab sys\">ระบบ</div><div class=\"pl-h\"><span>Pull and read</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>1</em>อ่านชีตกับ Template</li></ul></div><div class=\"pl-c sys\" data-role=\"ระบบ\"><ul><li><em>2</em>Apify ดึงข้อมูลสด (ผู้สอนเดโม)</li></ul></div><div class=\"pl-h\"><span>Sentiment and numbers</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>3</em>ใส่ Sentiment ให้คอมเมนต์</li></ul></div><div class=\"pl-c sys\" data-role=\"ระบบ\"><ul><li><em>4</em>สูตรในชีตนับตัวเลขทั้งหมด</li></ul></div><div class=\"pl-h\"><span>Report</span></div><div class=\"pl-c you\" data-role=\"คนทำ\"><ul><li><em>7</em>ตัดสินแล้วส่งลูกค้า</li></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>5</em>เติม Template รายงาน</li><li><em>6</em>ตรวจรายงานเทียบกับชีต</li></ul></div><div class=\"pl-c sys empty\" data-role=\"ระบบ\"><ul></ul></div><div class=\"pl-h\"><span>Dashboard and weekly update</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>8</em>สร้าง Dashboard</li></ul></div><div class=\"pl-c sys\" data-role=\"ระบบ\"><ul><li><em>9</em>ชุดคำสั่ง update_week.py อัปเดตสัปดาห์ถัดไป</li></ul></div></div>",
    "tree": "<div class=\"tree\"><div class=\"troot\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><b>P1-Tracking-Sheet-to-Report</b></div><div class=\"tgrid\"><div class=\"tcol\"><div class=\"th\"><b>Core Folder</b><small>ตั้งไว้ครั้งเดียว ใช้ซ้ำทุกรอบ</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">CLAUDE.md</span><small>กติกาของโฟลเดอร์</small></div></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">reference/</span><small>ไฟล์อ้างอิง ไม่เปลี่ยนบ่อย</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">sentiment-manual.md</span><small>คู่มือ Sentiment</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">weekly-report-template.pptx</span><small>แม่แบบรายงาน</small></div></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">scripts/</span><small>ชุดคำสั่ง</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">update_week.py</span><small>อัปเดตสัปดาห์ใหม่</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>New Update</b><small>ใส่ข้อมูลใหม่ตรงนี้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">raw/</span><small>ข้อมูลดิบ</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">campaign-tracking.xlsx</span><small>ชีตหลัก</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">week-2/</span><small>posts + comments สัปดาห์ใหม่</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>Output</b><small>Claude สร้างให้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">output/</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">รายงาน 5 หน้า</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">Dashboard</span></div></div></div></div></div>",
@@ -1414,6 +1451,8 @@ const CASES = [
  {
   "id": "p2",
   "tier": "agency",
+  "group": "practice",
+  "sol": "D",
   "order": 2,
   "code": "P2",
   "title": "Draft Check",
@@ -1627,7 +1666,7 @@ const CASES = [
     "Skill draft-check ที่ทดสอบแล้วว่าให้ผลตรงกับที่ทำด้วยมือ"
    ]
   },
-  "fixes": "<b>แก้ปัญหา</b>ตรวจทีละชิ้น (งาน 10)",
+  "fixes": "<span class=\"sol-b pw-sD\"><i>D</i>ตรวจ draft</span><b>แก้ปัญหา</b>ตรวจทีละชิ้น (งาน 10)<a class=\"wf-back\" href=\"#sec-wf\">↑ ดูใน Workflow</a>",
   "system": {
    "flow": "<div class=\"pl\" style=\"--n:4;--l:3\"><div class=\"pl-h\"></div><div class=\"pl-lab you\">คนทำ</div><div class=\"pl-lab claude\">Claude</div><div class=\"pl-lab sys\">ระบบ</div><div class=\"pl-h\"><span>Split the rules</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>1</em>แยกกติกา: ค้นคำได้ / ต้องอ่าน</li></ul></div><div class=\"pl-c sys empty\" data-role=\"ระบบ\"><ul></ul></div><div class=\"pl-h\"><span>Check the words</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude empty\" data-role=\"Claude\"><ul></ul></div><div class=\"pl-c sys\" data-role=\"ระบบ\"><ul><li><em>2</em>ชุดคำสั่ง check_words.py ค้นคำตรงตัว</li></ul></div><div class=\"pl-h\"><span>Read against the brief</span></div><div class=\"pl-c you\" data-role=\"คนทำ\"><ul><li><em>5</em>อ่านข้อความถึง KOL แล้วส่ง</li></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>3</em>อ่านเทียบบรีฟ</li><li><em>4</em>กรอก Template ผลตรวจ</li></ul></div><div class=\"pl-c sys empty\" data-role=\"ระบบ\"><ul></ul></div><div class=\"pl-h\"><span>Round 2 and save</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude empty\" data-role=\"Claude\"><ul></ul></div><div class=\"pl-c sys\" data-role=\"ระบบ\"><ul><li><em>6</em>ตรวจรอบ 2 ด้วยสคริปต์เดิม</li><li><em>7</em>เก็บเป็น Skill draft-check</li></ul></div></div>",
    "tree": "<div class=\"tree\"><div class=\"troot\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><b>P2-Draft-Check</b></div><div class=\"tgrid\"><div class=\"tcol\"><div class=\"th\"><b>Core Folder</b><small>ตั้งไว้ครั้งเดียว ใช้ซ้ำทุกรอบ</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">CLAUDE.md</span><small>กติกาแคมเปญ</small></div></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">reference/</span><small>ไฟล์อ้างอิง</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">brief.md</span><small>บรีฟแคมเปญ</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">keywords.xlsx</span><small>คำต้องมี / คำห้ามใช้</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">script-feedback-template.xlsx</span><small>แม่แบบผลตรวจ</small></div></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">scripts/</span><small>ชุดคำสั่ง</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">check_words.py</span><small>ค้นคำ</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>New Update</b><small>ใส่ข้อมูลใหม่ตรงนี้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">raw/</span><small>สคริปต์ KOL</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">script-kol-a · b · c.md</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">round-2/</span><small>ฉบับที่แก้แล้ว</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>Output</b><small>Claude สร้างให้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">output/</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">script-feedback.xlsx</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">ข้อความถึง KOL</span></div></div></div></div></div>",
@@ -1665,6 +1704,8 @@ const CASES = [
  {
   "id": "p3",
   "tier": "agency",
+  "group": "practice",
+  "sol": "C",
   "order": 3,
   "code": "P3",
   "title": "Meeting to Brief",
@@ -1882,7 +1923,7 @@ const CASES = [
     "ร่างอีเมลยืนยันบรีฟที่ยังไม่ส่ง"
    ]
   },
-  "fixes": "<b>ไม่อยู่ใน 4 ปัญหา</b>งานช่วง brief → proposal (งาน 1, 5, 7)",
+  "fixes": "<span class=\"sol-b pw-sC\"><i>C</i>ประชุม → proposal</span><b>ไม่อยู่ใน 4 ปัญหา</b>งานช่วง brief → proposal (งาน 1, 5, 7)<a class=\"wf-back\" href=\"#sec-wf\">↑ ดูใน Workflow</a>",
   "system": {
    "flow": "<div class=\"pl\" style=\"--n:4;--l:2\"><div class=\"pl-h\"></div><div class=\"pl-lab you\">คนทำ</div><div class=\"pl-lab claude\">Claude</div><div class=\"pl-h\"><span>Sort the facts</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>1</em>แยกสิ่งที่ลูกค้าพูดเป็น 3 กลุ่ม</li></ul></div><div class=\"pl-h\"><span>Write and check the brief</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>2</em>กรอกบรีฟตามแม่แบบ</li><li><em>3</em>ตรวจบรีฟเทียบถอดเทป</li></ul></div><div class=\"pl-h\"><span>Ideas and choice</span></div><div class=\"pl-c you\" data-role=\"คนทำ\"><ul><li><em>5</em>เลือก big idea</li></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>4</em>เสนอ big idea 3 แนว</li></ul></div><div class=\"pl-h\"><span>Outline and email</span></div><div class=\"pl-c you\" data-role=\"คนทำ\"><ul><li><em>8</em>อ่านแล้วส่งเอง</li></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>6</em>วางโครงสไลด์ proposal</li><li><em>7</em>ร่างอีเมลยืนยันบรีฟ</li></ul></div></div>",
    "tree": "<div class=\"tree\"><div class=\"troot\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><b>P3-Meeting-to-Brief</b></div><div class=\"tgrid\"><div class=\"tcol\"><div class=\"th\"><b>Core Folder</b><small>ตั้งไว้ครั้งเดียว ใช้ซ้ำทุกรอบ</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">CLAUDE.md</span><small>กติกา 3 กลุ่ม + ข้อห้ามแบรนด์</small></div></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">reference/</span><small>ไฟล์อ้างอิง</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">brief-template.docx</span><small>แม่แบบบรีฟ</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>New Update</b><small>ใส่ข้อมูลใหม่ตรงนี้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">raw/</span><small>ข้อมูลดิบ</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">meeting-transcript.md</span><small>ถอดเทปครั้งใหม่</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>Output</b><small>Claude สร้างให้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">output/</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">บรีฟ</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">ไอเดีย 3 แนว</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">อีเมลยืนยันบรีฟ</span></div></div></div></div></div>",
@@ -1920,6 +1961,8 @@ const CASES = [
  {
   "id": "p4",
   "tier": "agency",
+  "group": "practice",
+  "sol": "E",
   "order": 4,
   "code": "P4",
   "title": "Payment Docs Check",
@@ -2119,7 +2162,7 @@ const CASES = [
     "ตารางสรุปให้คนอนุมัติและโอนเงิน"
    ]
   },
-  "fixes": "<b>แก้ปัญหา</b>ตรวจทีละชิ้น (งาน 25)",
+  "fixes": "<span class=\"sol-b pw-sE\"><i>E</i>เช็กเอกสาร</span><b>แก้ปัญหา</b>ตรวจทีละชิ้น (งาน 25)<a class=\"wf-back\" href=\"#sec-wf\">↑ ดูใน Workflow</a>",
   "system": {
    "flow": "<div class=\"pl\" style=\"--n:3;--l:3\"><div class=\"pl-h\"></div><div class=\"pl-lab you\">คนทำ</div><div class=\"pl-lab claude\">Claude</div><div class=\"pl-lab sys\">ระบบ</div><div class=\"pl-h\"><span>Who is ready</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>1</em>ตรวจว่า KOL คนไหนพร้อมจ่าย</li></ul></div><div class=\"pl-c sys empty\" data-role=\"ระบบ\"><ul></ul></div><div class=\"pl-h\"><span>Issue and message</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>3</em>ออกใบขอเบิกเฉพาะคนที่พร้อม</li><li><em>4</em>ร่างข้อความถึง KOL ที่ยังไม่พร้อม</li></ul></div><div class=\"pl-c sys\" data-role=\"ระบบ\"><ul><li><em>2</em>สูตรในชีตคำนวณ WHT และยอดสุทธิ</li></ul></div><div class=\"pl-h\"><span>Check and hand over</span></div><div class=\"pl-c you\" data-role=\"คนทำ\"><ul><li><em>7</em>อนุมัติและโอนเงินเอง</li></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>5</em>ตรวจใบขอเบิกเทียบกับชีต</li><li><em>6</em>ตารางสรุปสำหรับคนโอนเงิน</li></ul></div><div class=\"pl-c sys empty\" data-role=\"ระบบ\"><ul></ul></div></div>",
    "tree": "<div class=\"tree\"><div class=\"troot\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><b>P4-Payment-Docs-Check</b></div><div class=\"tgrid\"><div class=\"tcol\"><div class=\"th\"><b>Core Folder</b><small>ตั้งไว้ครั้งเดียว ใช้ซ้ำทุกรอบ</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">CLAUDE.md</span><small>เงื่อนไขพร้อมจ่าย + ห้ามโอน</small></div></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">reference/</span><small>ไฟล์อ้างอิง</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">payment-checklist.md</span><small>เช็กลิสต์เอกสาร</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">payment-request-template.docx</span><small>แม่แบบใบขอเบิก</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>New Update</b><small>ใส่ข้อมูลใหม่ตรงนี้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">raw/</span><small>ข้อมูลดิบ</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">kol-payments.xlsx</span><small>ชีตจ่ายรอบใหม่ (มีสูตร WHT)</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>Output</b><small>Claude สร้างให้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">output/</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">ใบขอเบิกรายคน</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">ข้อความถึง KOL</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">ตารางสรุปให้คนโอน</span></div></div></div></div></div>",
@@ -2157,6 +2200,8 @@ const CASES = [
  {
   "id": "p5",
   "tier": "agency",
+  "group": "practice",
+  "sol": "F",
   "order": 5,
   "code": "P5",
   "title": "Team Dashboard",
@@ -2358,7 +2403,7 @@ const CASES = [
     "คำสั่งเดียวที่อัปเดต Dashboard เมื่อชีตสัปดาห์ถัดไปมา"
    ]
   },
-  "fixes": "<b>แก้ปัญหา</b>มองไม่เห็นภาพรวมทีม (งาน 12, 19)",
+  "fixes": "<span class=\"sol-b pw-sF\"><i>F</i>แดชบอร์ดทีม</span><b>แก้ปัญหา</b>มองไม่เห็นภาพรวมทีม (งาน 12, 19)<a class=\"wf-back\" href=\"#sec-wf\">↑ ดูใน Workflow</a>",
   "system": {
    "flow": "<div class=\"pl\" style=\"--n:4;--l:3\"><div class=\"pl-h\"></div><div class=\"pl-lab you\">คนทำ</div><div class=\"pl-lab claude\">Claude</div><div class=\"pl-lab sys\">ระบบ</div><div class=\"pl-h\"><span>Choose the questions</span></div><div class=\"pl-c you\" data-role=\"คนทำ\"><ul><li><em>2</em>เลือกคำถามที่ต้องการ</li></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>1</em>เสนอคำถามที่ Dashboard ควรตอบ</li></ul></div><div class=\"pl-c sys empty\" data-role=\"ระบบ\"><ul></ul></div><div class=\"pl-h\"><span>Formulas</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>3</em>เขียนสูตรนับงานลงชีต Workload</li></ul></div><div class=\"pl-c sys\" data-role=\"ระบบ\"><ul><li><em>4</em>สูตรนับงานตามคนและสถานะ</li></ul></div><div class=\"pl-h\"><span>Dashboard and check</span></div><div class=\"pl-c you empty\" data-role=\"คนทำ\"><ul></ul></div><div class=\"pl-c claude\" data-role=\"Claude\"><ul><li><em>5</em>สร้าง Dashboard</li><li><em>6</em>นับเทียบจากชีต Tasks</li></ul></div><div class=\"pl-c sys empty\" data-role=\"ระบบ\"><ul></ul></div><div class=\"pl-h\"><span>Update every week</span></div><div class=\"pl-c you\" data-role=\"คนทำ\"><ul><li><em>8</em>อัปเดตชีตทุกสัปดาห์</li></ul></div><div class=\"pl-c claude empty\" data-role=\"Claude\"><ul></ul></div><div class=\"pl-c sys\" data-role=\"ระบบ\"><ul><li><em>7</em>ชุดคำสั่ง refresh.py อัปเดตสัปดาห์ถัดไป</li></ul></div></div>",
    "tree": "<div class=\"tree\"><div class=\"troot\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><b>P5-Team-Dashboard</b></div><div class=\"tgrid\"><div class=\"tcol\"><div class=\"th\"><b>Core Folder</b><small>ตั้งไว้ครั้งเดียว ใช้ซ้ำทุกรอบ</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">CLAUDE.md</span><small>คำถามที่ Dashboard ต้องตอบ</small></div></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">scripts/</span><small>ชุดคำสั่ง</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">refresh.py</span><small>อัปเดต Dashboard</small></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>New Update</b><small>ใส่ข้อมูลใหม่ตรงนี้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">raw/</span><small>ข้อมูลดิบ</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">team-tracker.xlsx</span><small>อัปเดตทุกสัปดาห์ (มีชีต Workload)</small></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">week-2/</span></div></div></div><div class=\"tarrow\">→</div><div class=\"tcol\"><div class=\"th\"><b>Output</b><small>Claude สร้างให้</small></div><div class=\"ti-row d1\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><div><span class=\"tn\">output/</span></div></div><div class=\"ti-row d2\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><div><span class=\"tn\">Dashboard</span></div></div></div></div></div>",
@@ -2396,6 +2441,8 @@ const CASES = [
  {
   "id": "k1",
   "tier": "agency",
+  "group": "real",
+  "sol": "B",
   "order": 6,
   "code": "K1",
   "title": "KOL List",
@@ -2465,12 +2512,14 @@ const CASES = [
   "more": null,
   "workflow": null,
   "finale": null,
-  "fixes": "",
+  "fixes": "<span class=\"sol-b pw-sB\"><i>B</i>คัด KOL *</span><b>แก้ปัญหา</b>งานซ้ำที่ต้องทำเอง (งาน 8, 9)<a class=\"wf-back\" href=\"#sec-wf\">↑ ดูใน Workflow</a>",
   "system": null
  },
  {
   "id": "k2",
   "tier": "agency",
+  "group": "real",
+  "sol": "A",
   "order": 7,
   "code": "K2",
   "title": "Campaign Report",
@@ -2540,12 +2589,14 @@ const CASES = [
   "more": null,
   "workflow": null,
   "finale": null,
-  "fixes": "",
+  "fixes": "<span class=\"sol-b pw-sA\"><i>A</i>Campaign Tracking</span><b>แก้ปัญหา</b>ข้อมูลอยู่หลายที่ · งานซ้ำที่ต้องทำเอง (งาน 15, 16)<a class=\"wf-back\" href=\"#sec-wf\">↑ ดูใน Workflow</a>",
   "system": null
  },
  {
   "id": "k3",
   "tier": "agency",
+  "group": "real",
+  "sol": "A",
   "order": 8,
   "code": "K3",
   "title": "CLAUDE.md for Campaign A",
@@ -2613,7 +2664,7 @@ const CASES = [
   "more": null,
   "workflow": null,
   "finale": null,
-  "fixes": "",
+  "fixes": "<span class=\"sol-b pw-sA\"><i>A</i>Campaign Tracking</span><b>แก้ปัญหา</b>กติกาประจำโฟลเดอร์ Campaign A (Template 2 &amp; 4)<a class=\"wf-back\" href=\"#sec-wf\">↑ ดูใน Workflow</a>",
   "system": null
  }
 ];
@@ -2686,28 +2737,40 @@ const driveBtn = (url, label, big) => url
   : "";
 
 /* ---------- home ---------- */
+const SOL_NAME = {"A": "Campaign Tracking", "B": "คัด KOL *", "C": "ประชุม → proposal", "D": "ตรวจ draft", "E": "เช็กเอกสาร", "F": "แดชบอร์ดทีม"};
 function caseCard(c){
   const demo = c.mode === "demo";
-  return `<a class="ex" href="#${c.id}">
-    <div class="ex-top"><span class="ex-code">${esc(c.code)}</span>${demo ? '<span class="tag demo">Demo</span>' : ""}</div>
+  if (c.group === "warmup") {
+    return `<a class="ex ex-warmup" href="#${c.id}">
+      <span class="ex-code">${esc(c.code)}</span>
+      <div class="ex-warmup-body"><h3>${esc(c.title)}</h3><p>${esc(c.titleTh)}</p></div>
+      <div class="ex-warmup-meta"><span>${esc(c.minutes)} นาที</span><span class="ex-warmup-go">เริ่มวอร์มอัพ →</span></div>
+    </a>`;
+  }
+  const s = c.sol;
+  const pill = s ? `<span class="sol-pill pw-s${s}"><i class="sol-i">${s}</i>${esc(SOL_NAME[s] || "")}</span>` : "";
+  return `<a class="ex ex-compact${s ? ` pw-s${s}` : ""}" href="#${c.id}">
+    <div class="ex-top"><span class="ex-code">${esc(c.code)}</span>${pill}${demo ? '<span class="tag demo">Demo</span>' : ""}<span class="ex-min">${esc(c.minutes)} นาที</span></div>
     <h3>${esc(c.title)}</h3>
     <p>${esc(c.titleTh)}</p>
-    <p>${esc(c.minutes)} นาที</p>
-    <div class="ex-foot">${chips(c)}</div>
-    <span class="go" aria-hidden="true">${ICON_ARROW}</span>
   </a>`;
 }
 const TIER_NOUN = { agency:"cases" };
 function renderTier(t){
   const T = TIERS[t], list = CASES.filter(c => c.tier === t).sort((a,b) => a.order - b.order);
   const mins = list.reduce((n,c) => n + (parseInt(c.minutes, 10) || 0), 0);
+  const warmup = list.filter(c => c.group === "warmup");
+  const practice = list.filter(c => c.group === "practice");
+  const real = list.filter(c => c.group === "real");
   return `<section class="tier tier-${t}" id="tier-${t}">
     <header class="tier-band">
       <span class="tier-icon">${motif(t)}</span>
       <div class="tier-t"><span class="tier-eyebrow">${"Pinpung Track"}</span><h2>${T.en}</h2><p class="h2-sub">${T.th}</p></div>
       <div class="tier-meta"><b>${list.length} ${TIER_NOUN[t]}</b><span>about ${mins} min</span>${T.opt ? '<span class="tag opt">Optional · self-paced</span>' : ""}</div>
     </header>
-    <div class="grid">${list.map(caseCard).join("")}</div>
+    ${warmup.length ? `<div class="tier-sub"><h3>Warm-up <small>${warmup.length} เคส</small></h3><span>เริ่มตรงนี้ก่อนเข้าเคสหลัก</span></div><div>${warmup.map(caseCard).join("")}</div>` : ""}
+    ${practice.length ? `<div class="tier-sub"><h3>Practice Cases · ข้อมูลสมมติ <small>${practice.length} เคส</small></h3><span>ฝึกตาม workflow จริงของทีม (สีตรงกับ A–F ด้านบน)</span></div><div class="grid-compact">${practice.map(caseCard).join("")}</div>` : ""}
+    ${real.length ? `<div class="tier-sub"><h3>Pinpung Files · ไฟล์จริงของทีม <small>${real.length} เคส</small></h3><span>ใช้ไฟล์จาก Google Drive ในหน้า Setup</span></div><div class="grid-compact">${real.map(caseCard).join("")}</div>` : ""}
   </section>`;
 }
 const GLOSSARY = [
@@ -2828,9 +2891,14 @@ function renderHub(){
       <p class="pw-fn">* Solution B ต้องมี Data Hub กลางของบริษัท คือรายชื่อ KOL ที่อัปเดตล่าสุด ใช้ดึงและคัด KOL ตาม brief ซึ่งอาจต้องใช้ Developer ช่วยสร้างและเชื่อมข้อมูล</p>
       <p class="pw-note">แต่ละ Solution ช่วยเฉพาะส่วนที่ระบายสีไว้ ขั้นตัดสินใจ เช่น เลือก big idea, เลือก KOL รอบสุดท้าย, อนุมัติ draft และโอนเงิน ทีมยังทำเองเหมือนเดิม</p>
     </section><section class="pi-sec" id="sec-issues">
-      <h2>ปัญหาของทีม กับเคสที่ช่วย</h2>
-      <p class="h2-sub">ปัญหา 4 ข้อจากแบบสำรวจ และเคสในคลาสนี้ที่แตะปัญหานั้น ตัวเลขคือเลขงานใน workflow ด้านบน</p>
-      <div class="pi-list"><div class="pi-row"><div class="pi-t"><h3>ข้อมูลอยู่หลายที่</h3><p>ตัวเลขและคอมเมนต์กระจายอยู่ใน Shout, Wisesight, Google Sheet และ PPT แต่ละงานจึงต้องเริ่มจากการไล่หาข้อมูล</p></div><div class="pi-c"><a class="pi-case" href="#p1"><b>P1</b>Tracking Sheet to Report<small>งาน 2, 3, 13, 14, 15, 17, 20</small></a></div></div><div class="pi-row"><div class="pi-t"><h3>งานซ้ำที่ต้องทำเอง</h3><p>กรอกตัวเลขลงรายงานทุกสัปดาห์ ใส่รูปทำ KOL profile และทำ PPT ใหม่ทุกครั้ง</p></div><div class="pi-c"><a class="pi-case" href="#p1"><b>P1</b>Tracking Sheet to Report<small>งาน 14, 16</small></a><span class="pi-out">งาน 8, 9 (KOL profile, ลิสต์ KOL และงบ) อยู่นอกคลาสนี้</span></div></div><div class="pi-row"><div class="pi-t"><h3>ตรวจทีละชิ้น</h3><p>draft ของ KOL และเอกสารก่อนจ่ายเงิน ต้องไล่อ่านทีละชิ้น</p></div><div class="pi-c"><a class="pi-case" href="#p2"><b>P2</b>Draft Check<small>งาน 10</small></a><a class="pi-case" href="#p4"><b>P4</b>Payment Docs Check<small>งาน 25</small></a></div></div><div class="pi-row"><div class="pi-t"><h3>มองไม่เห็นภาพรวมทีม</h3><p>workload และ timeline อยู่ในชีตใหญ่ที่ต้องเปิดไล่ดูเอง</p></div><div class="pi-c"><a class="pi-case" href="#p5"><b>P5</b>Team Dashboard<small>งาน 12, 19</small></a></div></div><div class="pi-row pi-else"><div class="pi-t"><h3>นอกปัญหา 4 ข้อ</h3><p>งานช่วง brief → proposal</p></div><div class="pi-c"><a class="pi-case" href="#p3"><b>P3</b>Meeting to Brief<small>งาน 1, 5, 7</small></a></div></div></div>
+      <div class="pi-head">
+        <div>
+          <h2>ปัญหาของทีม กับเคสที่ช่วย</h2>
+          <p class="h2-sub">ปัญหา 4 ข้อจากแบบสำรวจ และเคสที่แตะปัญหานั้น สีและตัวอักษร A–F ตรงกับผัง Workflow ด้านบน</p>
+        </div>
+        <a class="wf-pivot" href="#sec-wf">↑ ดูผัง Workflow (A–F)</a>
+      </div>
+      <div class="pi-list"><div class="pi-row"><div class="pi-t"><h3>ข้อมูลอยู่หลายที่</h3><p>ตัวเลขและคอมเมนต์กระจายอยู่ใน Shout, Wisesight, Google Sheet และ PPT แต่ละงานจึงต้องเริ่มจากการไล่หาข้อมูล</p></div><div class="pi-c"><a class="pi-case pw-sA" href="#p1"><i class="sol-i">A</i><b>P1</b>Tracking Sheet to Report<small>งาน 2, 3, 13, 14, 15, 17, 20</small></a><a class="pi-case pw-sA" href="#k2"><i class="sol-i">A</i><b>K2</b>Campaign Report<small>งาน 15, 16 · ไฟล์จริง</small></a></div></div><div class="pi-row"><div class="pi-t"><h3>งานซ้ำที่ต้องทำเอง</h3><p>กรอกตัวเลขลงรายงานทุกสัปดาห์ ใส่รูปทำ KOL profile และทำ PPT ใหม่ทุกครั้ง</p></div><div class="pi-c"><a class="pi-case pw-sA" href="#p1"><i class="sol-i">A</i><b>P1</b>Tracking Sheet to Report<small>งาน 14, 16</small></a><a class="pi-case pw-sB" href="#k1"><i class="sol-i">B</i><b>K1</b>KOL List<small>งาน 8, 9 · ไฟล์จริง</small></a><a class="pi-case pw-sA" href="#k2"><i class="sol-i">A</i><b>K2</b>Campaign Report<small>งาน 16 · ไฟล์จริง</small></a><a class="pi-case pw-sA" href="#k3"><i class="sol-i">A</i><b>K3</b>CLAUDE.md for Campaign A<small>กติกาทำซ้ำ · ไฟล์จริง</small></a></div></div><div class="pi-row"><div class="pi-t"><h3>ตรวจทีละชิ้น</h3><p>draft ของ KOL และเอกสารก่อนจ่ายเงิน ต้องไล่อ่านทีละชิ้น</p></div><div class="pi-c"><a class="pi-case pw-sD" href="#p2"><i class="sol-i">D</i><b>P2</b>Draft Check<small>งาน 10</small></a><a class="pi-case pw-sE" href="#p4"><i class="sol-i">E</i><b>P4</b>Payment Docs Check<small>งาน 25</small></a></div></div><div class="pi-row"><div class="pi-t"><h3>มองไม่เห็นภาพรวมทีม</h3><p>workload และ timeline อยู่ในชีตใหญ่ที่ต้องเปิดไล่ดูเอง</p></div><div class="pi-c"><a class="pi-case pw-sF" href="#p5"><i class="sol-i">F</i><b>P5</b>Team Dashboard<small>งาน 12, 19</small></a></div></div><div class="pi-row pi-else"><div class="pi-t"><h3>นอกปัญหา 4 ข้อ</h3><p>งานช่วง brief → proposal</p></div><div class="pi-c"><a class="pi-case pw-sC" href="#p3"><i class="sol-i">C</i><b>P3</b>Meeting to Brief<small>งาน 1, 5, 7</small></a></div></div></div>
     </section>
     ${renderSetup()}
     ${renderGlossary()}
@@ -2846,6 +2914,7 @@ function renderHub(){
   wireCopy(app);
   wireSetup(app);
   wireRoles(app);
+  app.querySelectorAll('a[href="#sec-wf"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); jump("sec-wf"); }));
 }
 const ROLES = [{"label": "Planner", "cases": ["p3", "p1", "p2"], "why": "บรีฟ proposal และการอ่านผลแคมเปญ"}, {"label": "Operation", "cases": ["p1", "p2", "p4"], "why": "ตัวเลขโพสต์ ตรวจ draft และเอกสารจ่าย KOL"}, {"label": "Finance & HR", "cases": ["p4", "p1"], "why": "เอกสารจ่ายและตัวเลขที่ต้องตรงกันทุกครั้ง"}, {"label": "Head", "cases": ["p5", "p3", "p1"], "why": "ภาพรวมงานทีม และการตัดสินใจเลือกไอเดีย"}];
 function wireRoles(root){
@@ -3230,6 +3299,7 @@ function route(){
   syncSeg();
   window.scrollTo(0, 0);
   if (!c && location.hash === "#setup") setTimeout(() => jump("sec-setup"), 0);
+  if (!c && location.hash === "#sec-wf") setTimeout(() => jump("sec-wf"), 0);
 }
 window.addEventListener("hashchange", route);
 route();

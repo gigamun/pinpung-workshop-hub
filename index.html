@@ -1067,18 +1067,18 @@ const CASES = [
     "title": "อ่านใบเสร็จชุดแรก แล้วเขียนกติกากับบันทึกงาน",
     "objective": "ได้ชีตจากใบเสร็จ 3 ใบแรก พร้อมไฟล์ที่ทำให้แชทใหม่ทำต่อได้",
     "expected": "ชีตมี 3 แถว ยอดรวม 1,102.00 บาท CLAUDE.md มีหัวข้อกติกาไม่เกิน 30 บรรทัด และ HANDOFF.md บอกว่ายังรอใบเสร็จที่เหลือของเดือน",
-    "tip": "เปิด HANDOFF.md ถามตัวเองว่าถ้าคนอื่นอ่านแค่ไฟล์นี้ จะทำต่อได้ไหม ถ้าไม่ได้ ให้สั่ง Claude เพิ่มส่วนที่ขาด",
+    "tip": "ท้ายคำตอบที่งานเสร็จ Claude จะมีบรรทัด Saved: HANDOFF ✓ ถ้าไม่ขึ้นให้สั่งว่า อัปเดต HANDOFF",
     "prompt": {
-     "en": "Read the 3 receipt images in receipts/. For each one, record the date, vendor, what was bought, and the total in THB.\nSave them in Output/receipts-2026-12.xlsx, one row per receipt, with a Note column. Put the grand total in the last row as a SUM formula.\nRules: copy every number exactly as printed. If something is hard to read, write \"ตรวจ\" in that cell and say why in the Note column. Never guess, and never work a missing number out from other numbers. If a formula cell reads blank, stop and tell me.\nThen set up this folder. Never replace an existing file; tell me what you added.\n1. Add a \"Folder rules\" section to CLAUDE.md, under 30 lines: what this folder is for, the rules above, and how to continue.\n2. Create HANDOFF.md: what is done, what is still waiting, the next step, and open questions.\nMore receipts for this month will arrive, so write HANDOFF.md for someone who starts fresh tomorrow and knows nothing about today.",
-     "th": "อ่านรูปใบเสร็จ 3 ใบในโฟลเดอร์ receipts/ แต่ละใบจดวันที่ ร้าน สิ่งที่ซื้อ และยอดรวมเป็นบาท\nบันทึกลง Output/receipts-2026-12.xlsx หนึ่งแถวต่อหนึ่งใบ มีคอลัมน์หมายเหตุ และใส่ยอดรวมทั้งหมดในแถวสุดท้ายเป็นสูตร SUM\nกติกา: คัดตัวเลขตามที่พิมพ์ในใบเสร็จทุกตัว ถ้าอ่านไม่ชัดให้ใส่ \"ตรวจ\" ในช่องนั้นและบอกเหตุผลในหมายเหตุ ห้ามเดา และห้ามคิดตัวเลขที่ขาดจากตัวเลขอื่น ถ้าช่องสูตรอ่านออกมาว่าง ให้หยุดแล้วบอกฉัน\nจากนั้นตั้งค่าโฟลเดอร์นี้ ห้ามทับไฟล์ที่มีอยู่แล้ว ให้บอกฉันว่าเพิ่มอะไรไป\n1. เพิ่มหัวข้อ \"Folder rules\" ใน CLAUDE.md ไม่เกิน 30 บรรทัด: โฟลเดอร์นี้ไว้ทำอะไร กติกาข้างบน และวิธีทำต่อ\n2. สร้าง HANDOFF.md: ทำอะไรเสร็จแล้ว อะไรยังรออยู่ ขั้นต่อไป และคำถามที่ยังเปิดอยู่\nเดือนนี้จะมีใบเสร็จมาเพิ่ม ให้เขียน HANDOFF.md สำหรับคนที่เริ่มงานใหม่พรุ่งนี้และไม่รู้เรื่องของวันนี้เลย"
+     "en": "Read the 3 receipt images in receipts/. For each one, record the date, vendor, what was bought, and the total in THB.\nSave them in Output/receipts-2026-12.xlsx, one row per receipt, with a Note column. Put the grand total in the last row as a SUM formula.\nRules: copy every number exactly as printed. If something is hard to read, write \"ตรวจ\" in that cell and say why in the Note column. Never guess, and never work a missing number out from other numbers. If a formula cell reads blank, stop and tell me.\nThen set up this folder. Never replace an existing file; tell me what you added.\n1. Add a \"Folder rules\" section to CLAUDE.md, under 30 lines: what this folder is for, the rules above, and how to continue.\n2. Write HANDOFF.md (create it if it is missing): what is done, what is still waiting, the next step, and open questions.\nMore receipts for this month will arrive, so write HANDOFF.md for someone who starts fresh tomorrow and knows nothing about today.",
+     "th": "อ่านรูปใบเสร็จ 3 ใบในโฟลเดอร์ receipts/ แต่ละใบจดวันที่ ร้าน สิ่งที่ซื้อ และยอดรวมเป็นบาท\nบันทึกลง Output/receipts-2026-12.xlsx หนึ่งแถวต่อหนึ่งใบ มีคอลัมน์หมายเหตุ และใส่ยอดรวมทั้งหมดในแถวสุดท้ายเป็นสูตร SUM\nกติกา: คัดตัวเลขตามที่พิมพ์ในใบเสร็จทุกตัว ถ้าอ่านไม่ชัดให้ใส่ \"ตรวจ\" ในช่องนั้นและบอกเหตุผลในหมายเหตุ ห้ามเดา และห้ามคิดตัวเลขที่ขาดจากตัวเลขอื่น ถ้าช่องสูตรอ่านออกมาว่าง ให้หยุดแล้วบอกฉัน\nจากนั้นตั้งค่าโฟลเดอร์นี้ ห้ามทับไฟล์ที่มีอยู่แล้ว ให้บอกฉันว่าเพิ่มอะไรไป\n1. เพิ่มหัวข้อ \"Folder rules\" ใน CLAUDE.md ไม่เกิน 30 บรรทัด: โฟลเดอร์นี้ไว้ทำอะไร กติกาข้างบน และวิธีทำต่อ\n2. เขียน HANDOFF.md (ถ้ายังไม่มีให้สร้าง): ทำอะไรเสร็จแล้ว อะไรยังรออยู่ ขั้นต่อไป และคำถามที่ยังเปิดอยู่\nเดือนนี้จะมีใบเสร็จมาเพิ่ม ให้เขียน HANDOFF.md สำหรับคนที่เริ่มงานใหม่พรุ่งนี้และไม่รู้เรื่องของวันนี้เลย"
     },
-    "files": "<div class=\"sf\"><div class=\"sf-h\"><b>ไฟล์ที่ใช้ในขั้นนี้</b></div><ul><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">receipts/</span></li><li class=\"sf-r read d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-01 · 02 · 03.png</span><em class=\"sfc read\">อ่าน</em><small>อ่านทั้ง 3 ใบ</small></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">Output/</span></li><li class=\"sf-r new d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipts-2026-12.xlsx</span><em class=\"sfc new\">สร้างใหม่</em><small>3 แถว + ยอดรวมเป็นสูตร</small></li><li class=\"sf-r edit d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">CLAUDE.md</span><em class=\"sfc edit\">แก้ไข</em><small>เพิ่มหัวข้อกติกา ไม่เกิน 30 บรรทัด</small></li><li class=\"sf-r new d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">HANDOFF.md</span><em class=\"sfc new\">สร้างใหม่</em><small>ทำถึงไหน อะไรยังรออยู่</small></li></ul></div>"
+    "files": "<div class=\"sf\"><div class=\"sf-h\"><b>ไฟล์ที่ใช้ในขั้นนี้</b></div><ul><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">receipts/</span></li><li class=\"sf-r read d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-01 · 02 · 03.png</span><em class=\"sfc read\">อ่าน</em><small>อ่านทั้ง 3 ใบ</small></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">Output/</span></li><li class=\"sf-r new d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipts-2026-12.xlsx</span><em class=\"sfc new\">สร้างใหม่</em><small>3 แถว + ยอดรวมเป็นสูตร</small></li><li class=\"sf-r edit d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">CLAUDE.md</span><em class=\"sfc edit\">แก้ไข</em><small>เพิ่มหัวข้อกติกา ไม่เกิน 30 บรรทัด</small></li><li class=\"sf-r new d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">HANDOFF.md</span><em class=\"sfc new\">สร้างใหม่</em><small>ทำถึงไหน อะไรยังรออยู่</small></li><li class=\"sf-r new d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">DECISIONS.md</span><em class=\"sfc new\">สร้างใหม่</em><small>บรรทัดแรก: ตั้งค่าโฟลเดอร์</small></li></ul></div>"
    },
    {
     "title": "เปิดแชทใหม่ ใส่ใบที่มาเพิ่ม แล้วสั่งให้ทำต่อ",
     "objective": "เห็นว่าแชทใหม่ทำต่อจากงานเดิมได้โดยไม่ต้องเล่าใหม่",
     "todo": [
-     "ปิดแชทเดิม แล้วเปิดแชทใหม่ในโฟลเดอร์เดียวกัน (หรือพิมพ์ /clear)",
+     "ในแชทเดิม พิมพ์ wrap แล้วอ่านสามบรรทัดที่ Claude สรุป (HANDOFF.md ถูกอัปเดตแล้ว) จากนั้นปิดแชทเดิม แล้วเปิดแชทใหม่ในโฟลเดอร์เดียวกัน (หรือพิมพ์ /clear)",
      "ย้ายรูปทั้ง 3 ใบจากโฟลเดอร์ Batch-2 ไปไว้ใน receipts/",
      "วาง Prompt ด้านล่าง"
     ],
@@ -1088,18 +1088,18 @@ const CASES = [
      "en": "Continue the receipts work. Follow CLAUDE.md and HANDOFF.md.\nRead only the receipts that are not in the sheet yet, add them as new rows, and leave the existing rows as they are.\nWhen you are done, update HANDOFF.md.",
      "th": "ทำต่อจากรอบก่อน ทำตาม CLAUDE.md และ HANDOFF.md\nอ่านเฉพาะใบเสร็จที่ยังไม่อยู่ในชีต เพิ่มเป็นแถวใหม่ แถวเดิมห้ามแก้\nเสร็จแล้วอัปเดต HANDOFF.md"
     },
-    "files": "<div class=\"sf\"><div class=\"sf-h\"><b>ไฟล์ที่ใช้ในขั้นนี้</b></div><ul><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">receipts/</span></li><li class=\"sf-r left d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-01 · 02 · 03.png</span><em class=\"sfc left\">ไม่แตะ</em><small>อ่านแล้ว ไม่อ่านซ้ำ</small></li><li class=\"sf-r read d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-04 · 05 · 06.png (ย้ายมาจาก Batch-2/)</span><em class=\"sfc read\">อ่าน</em><small>อ่านเฉพาะใบใหม่</small></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">Output/</span></li><li class=\"sf-r edit d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipts-2026-12.xlsx</span><em class=\"sfc edit\">แก้ไข</em><small>เพิ่มแถวที่ 4 ถึง 6 แถวเดิมไม่แก้</small></li><li class=\"sf-r read d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">CLAUDE.md</span><em class=\"sfc read\">อ่าน</em><small>ทำตามกติกาเดิม</small></li><li class=\"sf-r edit d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">HANDOFF.md</span><em class=\"sfc edit\">แก้ไข</em><small>อัปเดตเมื่อทำเสร็จ</small></li></ul></div>"
+    "files": "<div class=\"sf\"><div class=\"sf-h\"><b>ไฟล์ที่ใช้ในขั้นนี้</b></div><ul><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">receipts/</span></li><li class=\"sf-r left d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-01 · 02 · 03.png</span><em class=\"sfc left\">ไม่แตะ</em><small>อ่านแล้ว ไม่อ่านซ้ำ</small></li><li class=\"sf-r read d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-04 · 05 · 06.png (ย้ายมาจาก Batch-2/)</span><em class=\"sfc read\">อ่าน</em><small>อ่านเฉพาะใบใหม่</small></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">Output/</span></li><li class=\"sf-r edit d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipts-2026-12.xlsx</span><em class=\"sfc edit\">แก้ไข</em><small>เพิ่มแถวที่ 4 ถึง 6 แถวเดิมไม่แก้</small></li><li class=\"sf-r read d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">CLAUDE.md</span><em class=\"sfc read\">อ่าน</em><small>ทำตามกติกาเดิม</small></li><li class=\"sf-r edit d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">HANDOFF.md</span><em class=\"sfc edit\">แก้ไข</em><small>อัปเดตเมื่อทำเสร็จ</small></li><li class=\"sf-r read d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">DECISIONS.md</span><em class=\"sfc read\">อ่าน</em><small>ทำตามที่เคยตัดสินใจ</small></li></ul></div>"
    },
    {
     "title": "เทียบผลกับใบเสร็จเอง",
     "objective": "ตรวจชีตกับรูปใบเสร็จก่อนเชื่อตัวเลข",
-    "expected": "ตารางที่มี 6 ใบ ยอดรวมของ 5 ใบที่อ่านได้คือ 2,982.00 บาท และแถวที่ 5 ถูกชี้ว่ารอตรวจ",
+    "expected": "ตารางที่มี 6 ใบ ยอดรวมของ 5 ใบที่อ่านได้คือ 2,982.00 บาท และแถวที่ 5 ถูกชี้ว่ารอตรวจ ใน DECISIONS.md มีบรรทัดกติกาใหม่พร้อมวันที่ และ HANDOFF.md มีใบที่ 5 อยู่บนสุด",
     "tip": "เปิดรูป receipt-05 ดูเอง แล้วใส่ยอดที่ถูกต้องลงชีตด้วยมือ",
     "prompt": {
-     "en": "List every receipt in the sheet with its date, vendor and total. Show the grand total. Tell me which rows are marked \"ตรวจ\" and why. Don't change anything.",
-     "th": "แสดงทุกใบเสร็จในชีตพร้อมวันที่ ร้าน และยอดรวม แล้วบอกยอดรวมทั้งหมด และบอกว่าแถวไหนถูกใส่ \"ตรวจ\" เพราะอะไร ห้ามแก้อะไร"
+     "en": "List every receipt in the sheet with its date, vendor and total. Show the grand total. Tell me which rows are marked \"ตรวจ\" and why. Don't change the sheet.\nFrom now on, any receipt with a smudged total goes at the top of HANDOFF.md as a to-check item.",
+     "th": "แสดงทุกใบเสร็จในชีตพร้อมวันที่ ร้าน และยอดรวม แล้วบอกยอดรวมทั้งหมด และบอกว่าแถวไหนถูกใส่ \"ตรวจ\" เพราะอะไร ห้ามแก้ชีต\nจากนี้ไป ใบเสร็จที่ยอดเลอะให้ไปอยู่บนสุดของ HANDOFF.md เป็นรายการที่ต้องตรวจ"
     },
-    "files": "<div class=\"sf\"><div class=\"sf-h\"><b>ไฟล์ที่ใช้ในขั้นนี้</b></div><ul><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">receipts/</span></li><li class=\"sf-r idle d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-01 · 02 · 03.png</span></li><li class=\"sf-r idle d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-04 · 05 · 06.png (ย้ายมาจาก Batch-2/)</span></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">Output/</span></li><li class=\"sf-r read d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipts-2026-12.xlsx</span><em class=\"sfc read\">อ่าน</em><small>แสดงผล ไม่แก้</small></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">CLAUDE.md</span></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">HANDOFF.md</span></li></ul></div>"
+    "files": "<div class=\"sf\"><div class=\"sf-h\"><b>ไฟล์ที่ใช้ในขั้นนี้</b></div><ul><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">receipts/</span></li><li class=\"sf-r idle d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-01 · 02 · 03.png</span></li><li class=\"sf-r idle d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipt-04 · 05 · 06.png (ย้ายมาจาก Batch-2/)</span></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 20 16\" class=\"ti\"><path d=\"M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13.5z\"/></svg><span class=\"tn\">Output/</span></li><li class=\"sf-r read d1\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">receipts-2026-12.xlsx</span><em class=\"sfc read\">อ่าน</em><small>แสดงผล ไม่แก้</small></li><li class=\"sf-r idle d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">CLAUDE.md</span></li><li class=\"sf-r edit d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">HANDOFF.md</span><em class=\"sfc edit\">แก้ไข</em><small>ใบที่ยอดเลอะไว้บนสุด</small></li><li class=\"sf-r edit d0\"><svg viewBox=\"0 0 16 18\" class=\"ti\"><path d=\"M3 1.5h6.5L13.5 5.5V15a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 15V3A1.5 1.5 0 0 1 3 1.5z\"/><path d=\"M9.5 1.5v4h4\"/></svg><span class=\"tn\">DECISIONS.md</span><em class=\"sfc edit\">แก้ไข</em><small>เพิ่มกติกาใหม่ 1 บรรทัด</small></li></ul></div>"
    }
   ],
   "more": [
@@ -2392,6 +2392,229 @@ const CASES = [
    ],
    "note": ""
   }
+ },
+ {
+  "id": "k1",
+  "tier": "agency",
+  "order": 6,
+  "code": "K1",
+  "title": "KOL List",
+  "titleTh": "จากไฟล์ KOL Database เป็นสไลด์รายชื่อตาม Template",
+  "minutes": "20",
+  "mode": "hands-on",
+  "tools": [
+   "Claude Code"
+  ],
+  "lede": "ใช้ไฟล์ของ Pinpung เอง ให้ Claude อ่าน Template และฐานข้อมูล KOL แล้วทำสไลด์รายชื่อ KOL เป็นหน้าเว็บ พร้อมตรวจเทียบกับไฟล์",
+  "learn": [
+   "<b>ให้อ่านก่อนสร้าง</b><p class=\"pain\"><em>ปัญหาที่เจอ</em>สั่งสร้างเลย แล้วหน้าตาไม่ตรง Template</p><p class=\"idea\"><em>วิธีคิด</em>ให้ Claude รายงานสิ่งที่อ่านจาก Template และข้อมูลก่อน</p><span class=\"use\"><em>ใช้ได้กับ</em><i>สไลด์ตามแบบ</i><i>เอกสารตามฟอร์ม</i></span>",
+   "<b>เขียนกติกาให้ชัด</b><p class=\"pain\"><em>ปัญหาที่เจอ</em>แต่ละคนสั่งแล้วได้ผลต่างกัน</p><p class=\"idea\"><em>วิธีคิด</em>ระบุจำนวนการ์ด ฟอนต์ และข้อความที่ต้องมี</p><span class=\"use\"><em>ใช้ได้กับ</em><i>งานที่หลายคนทำซ้ำ</i></span>"
+  ],
+  "deliver": [
+   "หน้าเว็บสไลด์ KOL List (Output/K1.html)"
+  ],
+  "kit": {
+   "tools": [
+    {
+     "b": "Claude Desktop → แท็บ Code (Claude Code)",
+     "s": "ต้องใช้แพลน Pro ขึ้นไป",
+     "need": true
+    }
+   ],
+   "settings": [],
+   "files": [],
+   "notes": [
+    "โฟลเดอร์ Pinpung - Workshop Files ผู้สอนแชร์ลิงก์ในคลาส",
+    "ใช้ raw input/ (ไฟล์ KOL Database) และ template/Template 1"
+   ]
+  },
+  "steps": [
+   {
+    "title": "เปิดโฟลเดอร์ใน Claude Code",
+    "setup": true,
+    "objective": "ให้ Claude เห็นไฟล์ข้อมูลและ Template ในโฟลเดอร์เดียว",
+    "todo": [
+     "ดาวน์โหลดโฟลเดอร์ Pinpung - Workshop Files จากลิงก์ที่ผู้สอนแชร์ในคลาส",
+     "เปิดแอป Claude Desktop ไปที่แท็บ Code (Claude Code) แล้วเลือกโฟลเดอร์นี้"
+    ],
+    "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท",
+    "files": ""
+   },
+   {
+    "title": "วาง Prompt",
+    "objective": "ได้สไลด์ KOL List ตาม Template",
+    "prompt": {
+     "th": "งาน: ทำสไลด์ \"KOL List\" ของแคมเปญ \"Campaign A\" จากไฟล์ KOL Database โดยยึดหน้าตาตาม Template 1 แล้วสร้างเป็นหน้าเว็บ HTML ไฟล์เดียวที่เปิดดูในเบราว์เซอร์ได้\n\nไฟล์ที่ใช้ (อยู่ในโฟลเดอร์นี้):\n- ข้อมูล KOL: ไฟล์ Excel ใน raw input/ ที่ชื่อมีคำว่า \"KOL Database\"\n- template/Template 1 - KOL List (Campaign).pptx  (ต้นแบบหน้าตา)\n\nขั้นที่ 1 อ่านก่อน ยังไม่สร้าง\nอ่านเทมเพลตด้วยโค้ด (เช่น python-pptx) แล้วรายงานสั้นๆ: ขนาดสไลด์, สีพื้น/สีการ์ด/สีตัวอักษร (รหัสสี hex), มีกี่การ์ดต่อสไลด์, แต่ละการ์ดมีช่องอะไรบ้าง, ตำแหน่งโดยประมาณ\nอ่านฐานข้อมูลแล้วรายงาน: มีกี่ KOL, แบ่งตามคอลัมน์ Tier / Type ได้กี่กลุ่ม กลุ่มละกี่คน\n\nขั้นที่ 2 สร้าง ตามกฎนี้เท่านั้น\n1. ใช้สี สัดส่วน และการจัดวางจากเทมเพลตที่อ่านมา ไม่คิดสไตล์เอง\n2. ฟอนต์: ภาษาอังกฤษใช้ Prompt, ภาษาไทยใช้ Anuphan โหลดจาก Google Fonts ในหน้าเว็บ\n3. 1 สไลด์ = 1 กลุ่ม Tier / Type (ใช้คำสุดท้ายของคอลัมน์: Worker / Mid / Influencer) การ์ดละ 1 KOL สูงสุด 5 การ์ดต่อสไลด์ จัดกลางสไลด์\n4. ในการ์ดแต่ละใบมี: วงกลมรูปโปรไฟล์ (ยังไม่มีรูป ให้เป็นวงกลมสีเทาเฉยๆ), @handle, \"TikTok Followers : <ค่าจากคอลัมน์ Followers (as shown)>\" เป็นลิงก์ไปที่ Profile link, \"SOW :\" และข้อความ SOW\n5. ข้อความ SOW ถ้ามี \"+ ติดตะกร้า\" ให้ขึ้นบรรทัดใหม่ทั้งวลี\n6. ชื่อแคมเปญ \"Campaign A\" ต้องอยู่บนทุกสไลด์ ชื่อสไลด์ \"KOL LISTS\"\n7. ตัวเลข ข้อความ ลิงก์ ต้องคัดลอกจากไฟล์ตรงๆ ห้ามแก้ ห้ามเดา ห้ามเพิ่ม KOL\n8. ไม่ใส่คำอธิบายหรือหมายเหตุเพิ่มบนสไลด์\n9. ป้าย \"KOL type\" ที่มุมการ์ด: ใส่เฉพาะคำสุดท้ายของคอลัมน์ Tier / Type (Worker / Mid / Influencer) ใช้สีพื้นเดียวกันทุกป้ายตามที่อ่านได้จากการ์ดใบแรกของเทมเพลต\n10. พื้นหลังสไลด์: ใช้สีขาว + แถบไล่สีแดงด้านบนตามที่อ่านจากเทมเพลต เขียนด้วย CSS ห้ามฝังรูปภาพ\n11. ขนาดสไลด์คงที่ 1280x720 พิกเซล สไลด์ละกล่อง วางต่อกันแนวตั้งในหน้าเดียว (ไม่ใช้หน่วย % / vw)\n12. ห้ามใส่คอลัมน์ Profile (คำอธิบายยาว) ลงในการ์ด\n13. @handle ที่ยาวจนเกินความกว้างการ์ด ให้ลดขนาดตัวอักษรของ handle นั้นให้พอดี ห้ามล้นหรือตัดคำ\n14. บันทึกเป็น Output/K1.html (ไฟล์เดียว ไม่พึ่งไฟล์อื่นนอกจากฟอนต์จาก Google Fonts)\n\nขั้นที่ 3 ตรวจตัวเอง แล้วรายงานเป็นรายการ ผ่าน/ไม่ผ่าน\n- จำนวน KOL ในสไลด์รวมกัน = จำนวนในฐานข้อมูล และแต่ละคนอยู่ 1 ครั้ง\n- Followers, ลิงก์, SOW ของทุกคนตรงกับไฟล์ (เขียนโค้ดเทียบ ไม่ใช่ดูด้วยตา)\n- ทุกสไลด์มี \"Campaign A\"\n- ไม่มีข้อความเทมเพลตค้าง เช่น [Scope of work]\nถ้ามีข้อไหนไม่ผ่าน ให้แก้แล้วตรวจใหม่จนผ่านทุกข้อ",
+     "en": "งาน: ทำสไลด์ \"KOL List\" ของแคมเปญ \"Campaign A\" จากไฟล์ KOL Database โดยยึดหน้าตาตาม Template 1 แล้วสร้างเป็นหน้าเว็บ HTML ไฟล์เดียวที่เปิดดูในเบราว์เซอร์ได้\n\nไฟล์ที่ใช้ (อยู่ในโฟลเดอร์นี้):\n- ข้อมูล KOL: ไฟล์ Excel ใน raw input/ ที่ชื่อมีคำว่า \"KOL Database\"\n- template/Template 1 - KOL List (Campaign).pptx  (ต้นแบบหน้าตา)\n\nขั้นที่ 1 อ่านก่อน ยังไม่สร้าง\nอ่านเทมเพลตด้วยโค้ด (เช่น python-pptx) แล้วรายงานสั้นๆ: ขนาดสไลด์, สีพื้น/สีการ์ด/สีตัวอักษร (รหัสสี hex), มีกี่การ์ดต่อสไลด์, แต่ละการ์ดมีช่องอะไรบ้าง, ตำแหน่งโดยประมาณ\nอ่านฐานข้อมูลแล้วรายงาน: มีกี่ KOL, แบ่งตามคอลัมน์ Tier / Type ได้กี่กลุ่ม กลุ่มละกี่คน\n\nขั้นที่ 2 สร้าง ตามกฎนี้เท่านั้น\n1. ใช้สี สัดส่วน และการจัดวางจากเทมเพลตที่อ่านมา ไม่คิดสไตล์เอง\n2. ฟอนต์: ภาษาอังกฤษใช้ Prompt, ภาษาไทยใช้ Anuphan โหลดจาก Google Fonts ในหน้าเว็บ\n3. 1 สไลด์ = 1 กลุ่ม Tier / Type (ใช้คำสุดท้ายของคอลัมน์: Worker / Mid / Influencer) การ์ดละ 1 KOL สูงสุด 5 การ์ดต่อสไลด์ จัดกลางสไลด์\n4. ในการ์ดแต่ละใบมี: วงกลมรูปโปรไฟล์ (ยังไม่มีรูป ให้เป็นวงกลมสีเทาเฉยๆ), @handle, \"TikTok Followers : <ค่าจากคอลัมน์ Followers (as shown)>\" เป็นลิงก์ไปที่ Profile link, \"SOW :\" และข้อความ SOW\n5. ข้อความ SOW ถ้ามี \"+ ติดตะกร้า\" ให้ขึ้นบรรทัดใหม่ทั้งวลี\n6. ชื่อแคมเปญ \"Campaign A\" ต้องอยู่บนทุกสไลด์ ชื่อสไลด์ \"KOL LISTS\"\n7. ตัวเลข ข้อความ ลิงก์ ต้องคัดลอกจากไฟล์ตรงๆ ห้ามแก้ ห้ามเดา ห้ามเพิ่ม KOL\n8. ไม่ใส่คำอธิบายหรือหมายเหตุเพิ่มบนสไลด์\n9. ป้าย \"KOL type\" ที่มุมการ์ด: ใส่เฉพาะคำสุดท้ายของคอลัมน์ Tier / Type (Worker / Mid / Influencer) ใช้สีพื้นเดียวกันทุกป้ายตามที่อ่านได้จากการ์ดใบแรกของเทมเพลต\n10. พื้นหลังสไลด์: ใช้สีขาว + แถบไล่สีแดงด้านบนตามที่อ่านจากเทมเพลต เขียนด้วย CSS ห้ามฝังรูปภาพ\n11. ขนาดสไลด์คงที่ 1280x720 พิกเซล สไลด์ละกล่อง วางต่อกันแนวตั้งในหน้าเดียว (ไม่ใช้หน่วย % / vw)\n12. ห้ามใส่คอลัมน์ Profile (คำอธิบายยาว) ลงในการ์ด\n13. @handle ที่ยาวจนเกินความกว้างการ์ด ให้ลดขนาดตัวอักษรของ handle นั้นให้พอดี ห้ามล้นหรือตัดคำ\n14. บันทึกเป็น Output/K1.html (ไฟล์เดียว ไม่พึ่งไฟล์อื่นนอกจากฟอนต์จาก Google Fonts)\n\nขั้นที่ 3 ตรวจตัวเอง แล้วรายงานเป็นรายการ ผ่าน/ไม่ผ่าน\n- จำนวน KOL ในสไลด์รวมกัน = จำนวนในฐานข้อมูล และแต่ละคนอยู่ 1 ครั้ง\n- Followers, ลิงก์, SOW ของทุกคนตรงกับไฟล์ (เขียนโค้ดเทียบ ไม่ใช่ดูด้วยตา)\n- ทุกสไลด์มี \"Campaign A\"\n- ไม่มีข้อความเทมเพลตค้าง เช่น [Scope of work]\nถ้ามีข้อไหนไม่ผ่าน ให้แก้แล้วตรวจใหม่จนผ่านทุกข้อ",
+     "note": "Prompt ภาษาไทย ใช้ฉบับเดียว"
+    },
+    "expected": "Claude รายงานสิ่งที่อ่าน สร้าง Output/K1.html และแจ้งผลตรวจทีละข้อ",
+    "files": ""
+   },
+   {
+    "title": "ตรวจผลด้วยตัวเอง",
+    "objective": "คนเป็นคนตรวจก่อนนำไปใช้",
+    "todo": [
+     "เปิด Output/K1.html ในเบราว์เซอร์",
+     "สุ่มเทียบชื่อ ยอดผู้ติดตาม และลิงก์ของ 3 คนกับไฟล์"
+    ],
+    "expected": "ข้อมูลตรงกับไฟล์ และไม่มีข้อความตัวอย่างของ Template ค้าง",
+    "files": ""
+   }
+  ],
+  "more": null,
+  "workflow": null,
+  "finale": null,
+  "fixes": "",
+  "system": null
+ },
+ {
+  "id": "k2",
+  "tier": "agency",
+  "order": 7,
+  "code": "K2",
+  "title": "Campaign Report",
+  "titleTh": "จากไฟล์ผลแคมเปญเป็นรายงาน PowerPoint ตาม Template",
+  "minutes": "20",
+  "mode": "hands-on",
+  "tools": [
+   "Claude Code"
+  ],
+  "lede": "ใช้ไฟล์ผลแคมเปญของ Pinpung ให้ Claude คำนวณตัวเลขด้วยโค้ด เติมลง Template รายงาน แล้วตรวจยอดรวมเทียบกับไฟล์",
+  "learn": [
+   "<b>ให้โค้ดคำนวณ</b><p class=\"pain\"><em>ปัญหาที่เจอ</em>ตัวเลขในรายงานคิดมือแล้วพลาด</p><p class=\"idea\"><em>วิธีคิด</em>สั่งให้คำนวณและตรวจด้วยโค้ด เทียบกับแถวยอดรวมในไฟล์</p><span class=\"use\"><em>ใช้ได้กับ</em><i>รายงานแคมเปญ</i><i>สรุปยอดรายเดือน</i></span>",
+   "<b>Template ที่ AI เติมได้</b><p class=\"pain\"><em>ปัญหาที่เจอ</em>ก๊อปตัวเลขลงสไลด์ทีละช่อง</p><p class=\"idea\"><em>วิธีคิด</em>Template มีช่องว่างตั้งชื่อไว้ Claude เติมตามชื่อช่อง</p><span class=\"use\"><em>ใช้ได้กับ</em><i>รายงานหน้าตาเดิมทุกแคมเปญ</i></span>"
+  ],
+  "deliver": [
+   "รายงาน PowerPoint 10 หน้า (Output/Campaign Report.pptx)"
+  ],
+  "kit": {
+   "tools": [
+    {
+     "b": "Claude Desktop → แท็บ Code (Claude Code)",
+     "s": "ต้องใช้แพลน Pro ขึ้นไป",
+     "need": true
+    }
+   ],
+   "settings": [],
+   "files": [],
+   "notes": [
+    "โฟลเดอร์ Pinpung - Workshop Files ผู้สอนแชร์ลิงก์ในคลาส",
+    "ใช้ raw input/ (ไฟล์ Campaign Evaluation) และ template/Template 4 (AI-Ready v2)"
+   ]
+  },
+  "steps": [
+   {
+    "title": "เปิดโฟลเดอร์ใน Claude Code",
+    "setup": true,
+    "objective": "ให้ Claude เห็นไฟล์ข้อมูลและ Template ในโฟลเดอร์เดียว",
+    "todo": [
+     "ดาวน์โหลดโฟลเดอร์ Pinpung - Workshop Files จากลิงก์ที่ผู้สอนแชร์ในคลาส",
+     "เปิดแอป Claude Desktop ไปที่แท็บ Code (Claude Code) แล้วเลือกโฟลเดอร์นี้"
+    ],
+    "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท",
+    "files": ""
+   },
+   {
+    "title": "วาง Prompt",
+    "objective": "ได้รายงานครบทุกหน้า ตัวเลขตรงกับไฟล์",
+    "prompt": {
+     "th": "งาน: เติมรายงานผลแคมเปญลงในเทมเพลต แล้วบันทึกเป็น Output/Campaign Report.pptx\nทำต่อเนื่องจนจบ ไม่ต้องหยุดถาม ห้ามเพิ่ม ย้าย หรือแก้ข้อความใดๆ ในเทมเพลต นอกจากที่สั่งข้างล่าง\n\nไฟล์:\n- ไฟล์ข้อมูล: ไฟล์ Excel ใน raw input/ ที่ชื่อมีคำว่า \"Campaign Evaluation\"\n- template/Template 4 - Campaign Evaluation (AI-Ready v2).pptx\n\nวิธีทำ: ใช้ python-pptx แทนที่ทุก {{...}} ด้วยค่าจริง โดยคงรูปแบบตัวอักษรเดิม แล้วลบสไลด์แรก (คู่มือ) ผลลัพธ์ต้องมี 10 สไลด์\n{{BRIEF:CAMPAIGN_NAME}} = ชื่อไฟล์ข้อมูลส่วนที่อยู่หน้าคำว่า Campaign Evaluation ตัด _ ท้ายข้อความออก (ถ้าชื่อไฟล์ใช้ _ แทนเครื่องหมาย ' ให้เขียนเป็น '), {{BRIEF:BRAND_NAME}} = คำแรกของชื่อแคมเปญ, {{DATA:SOURCE_FILE}} = ชื่อไฟล์ข้อมูล\n\nวิธีอ่านข้อมูล\n- หัวตารางอยู่แถว 3-4 ข้อมูลอยู่ใต้หัวตาราง ข้ามแถวว่าง ช่อง Phasing หรือ Part ที่ว่างใช้ค่าเดียวกับแถวบน\n- แถว \"Total\" และ \"Total Campaign\" ใช้ตรวจยอดเท่านั้น\n- งบ = คอลัมน์ Total Budget, Engagement = คอลัมน์ Total Engagement\n- แพลตฟอร์ม: ดูวงเล็บท้ายชื่อก่อน (TikTok / IG / FB / YT Shorts) ถ้าไม่มี ให้ดูลิงก์ในคอลัมน์ Link Post: facebook.com = FB นอกนั้น = TikTok\n- แถวชื่อ \"N Micro ...\" นับ N คอนเทนต์ N KOL (ไม่รวมกันแม้ชื่อซ้ำ) แถวอื่นนับ 1 คอนเทนต์ต่อแถว\n- KOL: ในเฟสเดียวกัน ชื่อเดียวกันหลายแพลตฟอร์มนับ 1 คน ยอดรวม = ผลบวกของทุกเฟส\n\nรูปแบบตัวเลข (ปัดครั้งเดียวตอนแสดง)\n- ER% = Engagement ÷ Reach เช่น 2.50%\n- CPR = งบ ÷ Reach, CPE = งบ ÷ Engagement ทศนิยม 2 ตำแหน่ง\n- ชื่อที่ลงท้าย _M เป็นล้าน ทศนิยม 2 ตำแหน่ง เช่น 12.34M, ลงท้าย _K เป็นพัน ทศนิยม 1 ตำแหน่ง เช่น 456.7K\n- สัดส่วนแพลตฟอร์ม (PLAT_..._PCT) คิดจากจำนวนคอนเทนต์ ทศนิยม 1 ตำแหน่ง\n- PLATFORM_MIX เขียนแบบ \"TikTok 20 · IG 2 · FB 1\" เรียง TikTok, IG, FB, YT Shorts ตัดแพลตฟอร์มที่เป็น 0\n- ตัวเลขในตาราง: จำนวนเต็ม มีคอมมา\n\nสไลด์ตารางเฟส (4 สไลด์ เรียงตามเฟสในไฟล์)\n- ROW_n_NAME = ชื่อโดยตัดวงเล็บแพลตฟอร์มออก (เก็บ \"(UGC)\" ไว้) เรียงตามไฟล์\n- แถวที่ไม่ได้ใช้ให้ลบทิ้ง เหลือหัวตาราง ข้อมูล และแถว TOTAL แล้วตั้งความสูงตาราง = จำนวนแถว × 0.32 นิ้ว\n- TOP_REACH / TOP_ENG = 3 อันดับสูงสุด, TOP_CPR = 3 อันดับ CPR ต่ำสุด ไม่รวมแถว Micro เขียนแบบ \"ชื่อ (TikTok) · 1,500,000\" ส่วน CPR เขียน \"ชื่อ (TikTok) · 0.02\"\n\nหน้า Key Findings (ไม่รวมแถว Micro ในการหาคน)\n- BEST_ER_ = เฟสที่ ER สูงสุด, BEST_REACH_ = เฟสที่ Reach สูงสุด, LOW_ER_ = เฟสที่ ER ต่ำสุด\n- TOP_REACH_KOL / VALUE = แถวที่ Reach สูงสุด, TOP_ENG_KOL / VALUE = แถวที่ Engagement สูงสุด (ตัวเลขเต็ม) ใส่ชื่ออย่างเดียว ไม่ใส่แพลตฟอร์ม\n\nกราฟในหน้า Executive Summary (ขยับขนาดรูปทรงที่มีอยู่ ตามชื่อ shape)\n- BAR_REACH_P1-P4, BAR_ENG_P1-P4, BAR_CPR_P1-P4: ความสูง = ค่า ÷ ค่าสูงสุดของกราฟนั้น × 1.55 นิ้ว ขอบล่างอยู่ที่เดิม\n- LABEL_..._P1-P4: ย้ายให้อยู่เหนือแท่งของตัวเอง (top = ขอบบนแท่ง - 0.22 นิ้ว)\n- BAR_PLAT_TT, IG, FB, YT: ความกว้าง = สัดส่วน × 3.71 นิ้ว เรียงต่อกันจากซ้าย เริ่มที่ตำแหน่งเดิมของ BAR_PLAT_TT\n\nตรวจด้วยโค้ด ถ้าไม่ผ่านให้แก้จนผ่าน: มี 10 สไลด์, ไม่มี {{ เหลือ, Reach Views Engagement งบ รวมตรงกับแถว Total Campaign (ต่างได้ไม่เกิน 1)\nตอบในแชทไม่เกิน 5 บรรทัด",
+     "en": "งาน: เติมรายงานผลแคมเปญลงในเทมเพลต แล้วบันทึกเป็น Output/Campaign Report.pptx\nทำต่อเนื่องจนจบ ไม่ต้องหยุดถาม ห้ามเพิ่ม ย้าย หรือแก้ข้อความใดๆ ในเทมเพลต นอกจากที่สั่งข้างล่าง\n\nไฟล์:\n- ไฟล์ข้อมูล: ไฟล์ Excel ใน raw input/ ที่ชื่อมีคำว่า \"Campaign Evaluation\"\n- template/Template 4 - Campaign Evaluation (AI-Ready v2).pptx\n\nวิธีทำ: ใช้ python-pptx แทนที่ทุก {{...}} ด้วยค่าจริง โดยคงรูปแบบตัวอักษรเดิม แล้วลบสไลด์แรก (คู่มือ) ผลลัพธ์ต้องมี 10 สไลด์\n{{BRIEF:CAMPAIGN_NAME}} = ชื่อไฟล์ข้อมูลส่วนที่อยู่หน้าคำว่า Campaign Evaluation ตัด _ ท้ายข้อความออก (ถ้าชื่อไฟล์ใช้ _ แทนเครื่องหมาย ' ให้เขียนเป็น '), {{BRIEF:BRAND_NAME}} = คำแรกของชื่อแคมเปญ, {{DATA:SOURCE_FILE}} = ชื่อไฟล์ข้อมูล\n\nวิธีอ่านข้อมูล\n- หัวตารางอยู่แถว 3-4 ข้อมูลอยู่ใต้หัวตาราง ข้ามแถวว่าง ช่อง Phasing หรือ Part ที่ว่างใช้ค่าเดียวกับแถวบน\n- แถว \"Total\" และ \"Total Campaign\" ใช้ตรวจยอดเท่านั้น\n- งบ = คอลัมน์ Total Budget, Engagement = คอลัมน์ Total Engagement\n- แพลตฟอร์ม: ดูวงเล็บท้ายชื่อก่อน (TikTok / IG / FB / YT Shorts) ถ้าไม่มี ให้ดูลิงก์ในคอลัมน์ Link Post: facebook.com = FB นอกนั้น = TikTok\n- แถวชื่อ \"N Micro ...\" นับ N คอนเทนต์ N KOL (ไม่รวมกันแม้ชื่อซ้ำ) แถวอื่นนับ 1 คอนเทนต์ต่อแถว\n- KOL: ในเฟสเดียวกัน ชื่อเดียวกันหลายแพลตฟอร์มนับ 1 คน ยอดรวม = ผลบวกของทุกเฟส\n\nรูปแบบตัวเลข (ปัดครั้งเดียวตอนแสดง)\n- ER% = Engagement ÷ Reach เช่น 2.50%\n- CPR = งบ ÷ Reach, CPE = งบ ÷ Engagement ทศนิยม 2 ตำแหน่ง\n- ชื่อที่ลงท้าย _M เป็นล้าน ทศนิยม 2 ตำแหน่ง เช่น 12.34M, ลงท้าย _K เป็นพัน ทศนิยม 1 ตำแหน่ง เช่น 456.7K\n- สัดส่วนแพลตฟอร์ม (PLAT_..._PCT) คิดจากจำนวนคอนเทนต์ ทศนิยม 1 ตำแหน่ง\n- PLATFORM_MIX เขียนแบบ \"TikTok 20 · IG 2 · FB 1\" เรียง TikTok, IG, FB, YT Shorts ตัดแพลตฟอร์มที่เป็น 0\n- ตัวเลขในตาราง: จำนวนเต็ม มีคอมมา\n\nสไลด์ตารางเฟส (4 สไลด์ เรียงตามเฟสในไฟล์)\n- ROW_n_NAME = ชื่อโดยตัดวงเล็บแพลตฟอร์มออก (เก็บ \"(UGC)\" ไว้) เรียงตามไฟล์\n- แถวที่ไม่ได้ใช้ให้ลบทิ้ง เหลือหัวตาราง ข้อมูล และแถว TOTAL แล้วตั้งความสูงตาราง = จำนวนแถว × 0.32 นิ้ว\n- TOP_REACH / TOP_ENG = 3 อันดับสูงสุด, TOP_CPR = 3 อันดับ CPR ต่ำสุด ไม่รวมแถว Micro เขียนแบบ \"ชื่อ (TikTok) · 1,500,000\" ส่วน CPR เขียน \"ชื่อ (TikTok) · 0.02\"\n\nหน้า Key Findings (ไม่รวมแถว Micro ในการหาคน)\n- BEST_ER_ = เฟสที่ ER สูงสุด, BEST_REACH_ = เฟสที่ Reach สูงสุด, LOW_ER_ = เฟสที่ ER ต่ำสุด\n- TOP_REACH_KOL / VALUE = แถวที่ Reach สูงสุด, TOP_ENG_KOL / VALUE = แถวที่ Engagement สูงสุด (ตัวเลขเต็ม) ใส่ชื่ออย่างเดียว ไม่ใส่แพลตฟอร์ม\n\nกราฟในหน้า Executive Summary (ขยับขนาดรูปทรงที่มีอยู่ ตามชื่อ shape)\n- BAR_REACH_P1-P4, BAR_ENG_P1-P4, BAR_CPR_P1-P4: ความสูง = ค่า ÷ ค่าสูงสุดของกราฟนั้น × 1.55 นิ้ว ขอบล่างอยู่ที่เดิม\n- LABEL_..._P1-P4: ย้ายให้อยู่เหนือแท่งของตัวเอง (top = ขอบบนแท่ง - 0.22 นิ้ว)\n- BAR_PLAT_TT, IG, FB, YT: ความกว้าง = สัดส่วน × 3.71 นิ้ว เรียงต่อกันจากซ้าย เริ่มที่ตำแหน่งเดิมของ BAR_PLAT_TT\n\nตรวจด้วยโค้ด ถ้าไม่ผ่านให้แก้จนผ่าน: มี 10 สไลด์, ไม่มี {{ เหลือ, Reach Views Engagement งบ รวมตรงกับแถว Total Campaign (ต่างได้ไม่เกิน 1)\nตอบในแชทไม่เกิน 5 บรรทัด",
+     "note": "Prompt ภาษาไทย ใช้ฉบับเดียว"
+    },
+    "expected": "ได้ไฟล์ Output/Campaign Report.pptx 10 หน้า",
+    "files": ""
+   },
+   {
+    "title": "ตรวจผลด้วยตัวเอง",
+    "objective": "คนเป็นคนตรวจก่อนนำไปใช้",
+    "todo": [
+     "เปิดไฟล์ใน PowerPoint",
+     "เทียบ Reach และ Engagement รวมกับแถว Total Campaign ในไฟล์ข้อมูล"
+    ],
+    "expected": "มี 10 หน้า ยอดรวมตรงกับไฟล์ และไม่มี {{ ค้างบนสไลด์",
+    "files": ""
+   }
+  ],
+  "more": null,
+  "workflow": null,
+  "finale": null,
+  "fixes": "",
+  "system": null
+ },
+ {
+  "id": "k3",
+  "tier": "agency",
+  "order": 8,
+  "code": "K3",
+  "title": "CLAUDE.md for Campaign A",
+  "titleTh": "เขียนกติกาประจำโฟลเดอร์ ครั้งต่อไปสั่งสั้นๆ ได้",
+  "minutes": "15",
+  "mode": "hands-on",
+  "tools": [
+   "Claude Code"
+  ],
+  "lede": "ให้ Claude สร้างไฟล์ CLAUDE.md ของ Campaign A ที่บอกว่าไฟล์ไหนใช้ Template ไหน สูตรอะไร และต้องตรวจอะไรก่อนส่ง",
+  "learn": [
+   "<b>เก็บกติกาไว้ในไฟล์</b><p class=\"pain\"><em>ปัญหาที่เจอ</em>ต้องพิมพ์คำสั่งยาวใหม่ทุกครั้ง</p><p class=\"idea\"><em>วิธีคิด</em>เขียนครั้งเดียวใน CLAUDE.md แล้ว Claude อ่านเองทุกครั้งที่เปิดโฟลเดอร์</p><span class=\"use\"><em>ใช้ได้กับ</em><i>งานประจำของทีม</i><i>โฟลเดอร์ลูกค้าแต่ละราย</i></span>"
+  ],
+  "deliver": [
+   "ไฟล์ CLAUDE.md ของ Campaign A"
+  ],
+  "kit": {
+   "tools": [
+    {
+     "b": "Claude Desktop → แท็บ Code (Claude Code)",
+     "s": "ต้องใช้แพลน Pro ขึ้นไป",
+     "need": true
+    }
+   ],
+   "settings": [],
+   "files": [],
+   "notes": [
+    "โฟลเดอร์ Pinpung - Workshop Files ผู้สอนแชร์ลิงก์ในคลาส",
+    "ใช้ template/Template 2, template/Template 4 และ Reference/Font guide.docx"
+   ]
+  },
+  "steps": [
+   {
+    "title": "เปิดโฟลเดอร์ใน Claude Code",
+    "setup": true,
+    "objective": "ให้ Claude เห็นไฟล์ข้อมูลและ Template ในโฟลเดอร์เดียว",
+    "todo": [
+     "ดาวน์โหลดโฟลเดอร์ Pinpung - Workshop Files จากลิงก์ที่ผู้สอนแชร์ในคลาส",
+     "เปิดแอป Claude Desktop ไปที่แท็บ Code (Claude Code) แล้วเลือกโฟลเดอร์นี้"
+    ],
+    "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท",
+    "files": ""
+   },
+   {
+    "title": "วาง Prompt",
+    "objective": "ได้ CLAUDE.md ที่ทุกคนมีเนื้อหาเหมือนกัน",
+    "prompt": {
+     "th": "งาน: ตั้งโฟลเดอร์ทำงานของ \"Campaign A\" โดยสร้างไฟล์ CLAUDE.md ที่รากโฟลเดอร์ ครั้งต่อไป Claude จะอ่านไฟล์นี้แล้วทำงานได้เองโดยไม่ต้องสั่งยาว\nทำตั้งแต่ขั้นที่ 1 ถึง 3 ต่อเนื่องจนจบ ไม่ต้องหยุดถาม\n\nขั้นที่ 1 อ่านด้วยโค้ด\nอ่าน template/Template 2 - KOL Cohort List (Mid-Nano).pptx, template/Template 4 - Campaign Evaluation.pptx และ Reference/Font guide.docx แล้วบอกสั้นๆ 3 บรรทัด: แต่ละเทมเพลตใช้ทำอะไร และฟอนต์ที่ต้องใช้\n\nขั้นที่ 2 เขียน CLAUDE.md ด้วยข้อความระหว่างเส้น ===== ตามนี้ทุกคำ ห้ามเพิ่ม ตัด หรือแก้ (ไม่ต้องใส่เส้น =====)\n=====\n# Campaign A\n\n## โฟลเดอร์\n- Inbox/ ไฟล์ใหม่ที่รอทำ\n- raw input/ ไฟล์ข้อมูลที่ทำแล้ว\n- template/ ต้นแบบ ห้ามแก้หรือเขียนทับ\n- Reference/ คู่มือฟอนต์\n- Output/ งานที่เสร็จแล้ว\n\n## เมื่อผู้ใช้พิมพ์ว่า \"มีไฟล์ใหม่ใน Inbox\"\n1. เปิดไฟล์ใน Inbox/ แล้วดูหัวคอลัมน์\n2. มีคอลัมน์ KOL และ Followers = รายชื่อ KOL ใช้ Template 2\n3. มีคอลัมน์ Influencer และ Reach = ผลงานแคมเปญ ใช้ Template 4\n4. ไม่ตรงทั้งสองแบบ ให้ถามก่อน ห้ามเดา\n\n## ฟอนต์และหน้าตา\n- อังกฤษและตัวเลขใช้ Prompt ไทยใช้ Anuphan\n- สีและการจัดวางตามเทมเพลต\n\n## สูตร\n- ER = Engagement ÷ Reach (%, ทศนิยม 2 ตำแหน่ง)\n- CPR = งบรวม ÷ Reach (ทศนิยม 2 ตำแหน่ง)\n- CPE = งบรวม ÷ Engagement (ทศนิยม 2 ตำแหน่ง)\n\n## กติกาตัวเลข\n- ใช้เฉพาะตัวเลขจากไฟล์ ห้ามเดา\n- ข้อมูลที่ไม่มีให้เขียน \"ยังไม่ระบุ\"\n- ห้ามใส่หมายเหตุบนสไลด์ ข้อสงสัยให้บอกในแชท\n\n## ล้นช่อง\n- ถ้าข้อมูลเกินช่องในเทมเพลต ให้เพิ่มสไลด์ใหม่แบบเดียวกัน ห้ามย่อตัวอักษรหรือตัดข้อมูลทิ้ง\n\n## ตรวจก่อนส่ง\n- จำนวนรายชื่อครบตามไฟล์\n- ตัวเลขตรงกับไฟล์\n- ไม่มีข้อความตัวอย่างของเทมเพลตค้าง\n- ฟอนต์ถูกต้อง\n\n## เมื่อเสร็จ\n- บันทึกใน Output/ ชื่อ Campaign-A_[ชื่องาน]_[ปี-เดือน-วัน].pptx\n- ย้ายไฟล์ที่ใช้แล้วจาก Inbox/ ไป raw input/\n=====\n\nขั้นที่ 3 ตอบในแชทเป็นตาราง 2 คอลัมน์: หัวข้อใน CLAUDE.md | หัวข้อนี้ช่วยอะไร (หัวข้อละ 1 บรรทัดสั้นๆ) แล้วจบด้วยประโยค: \"ครั้งต่อไปแค่โยนไฟล์ลง Inbox แล้วพิมพ์ว่า มีไฟล์ใหม่ใน Inbox\"",
+     "en": "งาน: ตั้งโฟลเดอร์ทำงานของ \"Campaign A\" โดยสร้างไฟล์ CLAUDE.md ที่รากโฟลเดอร์ ครั้งต่อไป Claude จะอ่านไฟล์นี้แล้วทำงานได้เองโดยไม่ต้องสั่งยาว\nทำตั้งแต่ขั้นที่ 1 ถึง 3 ต่อเนื่องจนจบ ไม่ต้องหยุดถาม\n\nขั้นที่ 1 อ่านด้วยโค้ด\nอ่าน template/Template 2 - KOL Cohort List (Mid-Nano).pptx, template/Template 4 - Campaign Evaluation.pptx และ Reference/Font guide.docx แล้วบอกสั้นๆ 3 บรรทัด: แต่ละเทมเพลตใช้ทำอะไร และฟอนต์ที่ต้องใช้\n\nขั้นที่ 2 เขียน CLAUDE.md ด้วยข้อความระหว่างเส้น ===== ตามนี้ทุกคำ ห้ามเพิ่ม ตัด หรือแก้ (ไม่ต้องใส่เส้น =====)\n=====\n# Campaign A\n\n## โฟลเดอร์\n- Inbox/ ไฟล์ใหม่ที่รอทำ\n- raw input/ ไฟล์ข้อมูลที่ทำแล้ว\n- template/ ต้นแบบ ห้ามแก้หรือเขียนทับ\n- Reference/ คู่มือฟอนต์\n- Output/ งานที่เสร็จแล้ว\n\n## เมื่อผู้ใช้พิมพ์ว่า \"มีไฟล์ใหม่ใน Inbox\"\n1. เปิดไฟล์ใน Inbox/ แล้วดูหัวคอลัมน์\n2. มีคอลัมน์ KOL และ Followers = รายชื่อ KOL ใช้ Template 2\n3. มีคอลัมน์ Influencer และ Reach = ผลงานแคมเปญ ใช้ Template 4\n4. ไม่ตรงทั้งสองแบบ ให้ถามก่อน ห้ามเดา\n\n## ฟอนต์และหน้าตา\n- อังกฤษและตัวเลขใช้ Prompt ไทยใช้ Anuphan\n- สีและการจัดวางตามเทมเพลต\n\n## สูตร\n- ER = Engagement ÷ Reach (%, ทศนิยม 2 ตำแหน่ง)\n- CPR = งบรวม ÷ Reach (ทศนิยม 2 ตำแหน่ง)\n- CPE = งบรวม ÷ Engagement (ทศนิยม 2 ตำแหน่ง)\n\n## กติกาตัวเลข\n- ใช้เฉพาะตัวเลขจากไฟล์ ห้ามเดา\n- ข้อมูลที่ไม่มีให้เขียน \"ยังไม่ระบุ\"\n- ห้ามใส่หมายเหตุบนสไลด์ ข้อสงสัยให้บอกในแชท\n\n## ล้นช่อง\n- ถ้าข้อมูลเกินช่องในเทมเพลต ให้เพิ่มสไลด์ใหม่แบบเดียวกัน ห้ามย่อตัวอักษรหรือตัดข้อมูลทิ้ง\n\n## ตรวจก่อนส่ง\n- จำนวนรายชื่อครบตามไฟล์\n- ตัวเลขตรงกับไฟล์\n- ไม่มีข้อความตัวอย่างของเทมเพลตค้าง\n- ฟอนต์ถูกต้อง\n\n## เมื่อเสร็จ\n- บันทึกใน Output/ ชื่อ Campaign-A_[ชื่องาน]_[ปี-เดือน-วัน].pptx\n- ย้ายไฟล์ที่ใช้แล้วจาก Inbox/ ไป raw input/\n=====\n\nขั้นที่ 3 ตอบในแชทเป็นตาราง 2 คอลัมน์: หัวข้อใน CLAUDE.md | หัวข้อนี้ช่วยอะไร (หัวข้อละ 1 บรรทัดสั้นๆ) แล้วจบด้วยประโยค: \"ครั้งต่อไปแค่โยนไฟล์ลง Inbox แล้วพิมพ์ว่า มีไฟล์ใหม่ใน Inbox\"",
+     "note": "Prompt ภาษาไทย ใช้ฉบับเดียว"
+    },
+    "expected": "มีไฟล์ CLAUDE.md ในโฟลเดอร์ และ Claude อธิบายแต่ละหัวข้อเป็นตาราง",
+    "files": ""
+   },
+   {
+    "title": "ตรวจผลด้วยตัวเอง",
+    "objective": "คนเป็นคนตรวจก่อนนำไปใช้",
+    "todo": [
+     "เปิด CLAUDE.md แล้วอ่านหัวข้อ สูตร และ ตรวจก่อนส่ง"
+    ],
+    "expected": "เข้าใจว่าแต่ละหัวข้อสั่ง Claude ให้ทำอะไร",
+    "files": ""
+   }
+  ],
+  "more": null,
+  "workflow": null,
+  "finale": null,
+  "fixes": "",
+  "system": null
  }
 ];
 const KIT = { pinpung:"downloads/Pinpung-Files.zip" };
@@ -2410,9 +2633,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const app = document.getElementById("app");
 
 const TIERS = {
-  agency:{ en:"Pinpung Workshop", th:"วอร์มอัพ 1 เคส และ 5 เคสจากงานจริงของทีม: ตัวเลขโพสต์ รายงาน draft บรีฟ เอกสารจ่าย และงานทีม", n:6 }
+  agency:{ en:"Pinpung Workshop", th:"วอร์มอัพ 1 เคส 5 เคสจากงานของทีม (ตัวเลขโพสต์ รายงาน draft บรีฟ เอกสารจ่าย และงานทีม) และ 3 เคสจากไฟล์ของ Pinpung", n:9 }
 };
-const WAT_INSTRUCTION = "# How to work with me\n\nYou are my assistant. I set the goal; you plan, decide and do the work. Small programs in `tools/` do the exact jobs (calculate, read a spreadsheet, move files).\n\n## Start of every chat\n1. Read this file, then `HANDOFF.md` and `DECISIONS.md` if they exist. Follow every line in `DECISIONS.md`.\n2. If `HANDOFF.md` exists, tell me in two lines where we stopped and what comes next.\n3. If `workflows/` has a recipe for the task, follow it step by step.\n4. If there is no recipe, write the plan as a short list of steps and wait for my OK. If the task will repeat, offer to save it as a recipe in one line; write it only after my OK.\n\n## Wrap (end of work)\n- When I say \"wrap\", \"จบงาน\", \"ปิดงาน\", \"พอแล้ว\", \"ไปก่อน\", or anything else that means I'm stopping: update `HANDOFF.md`, add to `DECISIONS.md` anything I decided, then tell me in 3 lines what is done, what is next, and what I should check myself.\n- Don't wait for that word. Each time a piece of work is finished, update `HANDOFF.md` and say so in one line. I may close the window without warning.\n- `HANDOFF.md` holds only the current state: what's done, where the files are, the next step, open questions. Rewrite it each time; no dated entries. Keep it short.\n\n## Set up the folder\nIf a file below is missing, create it now (never replace one) and tell me in one line.\n- **Folder rules**: a section at the bottom of this file: what the project is for, who it's for, what a good result looks like, what never to do. Under 30 lines. Mark what you don't know [fill in], then ask me up to 3 short questions.\n- **HANDOFF.md**: see Wrap.\n- **DECISIONS.md**: start with one line: today's date and \"Folder set up\".\n- **workflows/** (recipes: goal, what you need from me, steps, what a good result looks like) and **tools/**: create each the first time we need it.\n- Before creating a recipe, tool or skill, list what is already there. If something similar exists, tell me and extend it instead of making a copy.\n\n## Decisions\nWhen I correct you, approve an approach, or decide something, add one dated line to `DECISIONS.md` and tell me in one line. If a line on the same topic exists, replace it. Keep the file under ~40 lines. If I say \"remember this\", save it right away.\n\n## Ask me first before\ndeleting or replacing files · anything that costs money · sending anything to other people · installing software · asking for or storing passwords or keys\n\n## How to answer\n- Say where each number comes from (a file, a link, or what I told you). If you're not sure, say so. Never make up facts or numbers. If something is missing, tell me.\n- Result first, details only if I ask. Plain words, no filler, no hype.\n- When something goes wrong: find the cause, fix it, test it, then record it in `DECISIONS.md` so it doesn't repeat.\n\n## About me (I fill this in)\n- My job: [fill in]\n- Language and tone I like: [fill in]\n- What a good result looks like to me: [fill in]\n";
+const WAT_INSTRUCTION = "# How to work with me\n\nYou are my assistant. I set the goal; you plan, decide and do the work.\n\n## Three habits, every chat\n1. **Plan first.** When I give you a new or unclear task, write the plan as a short list of steps and wait for my OK. If I've already given the steps, or say \"continue\", just do it. If I haven't given a task yet, ask me what we're doing.\n2. **Note decisions.** When I correct you, approve an approach, or decide something, add one dated line to `DECISIONS.md` right away.\n3. **Save progress.** Each time a piece of work is finished, update `HANDOFF.md`. I may close the window without warning.\nEnd every reply that finishes a piece of work with one line: `Saved: HANDOFF ✓` (add `DECISIONS ✓` if you noted a decision). If you saved nothing, say why.\n\n## Start of every chat\nRead this file, then `HANDOFF.md` and `DECISIONS.md` if they exist, and follow every line in `DECISIONS.md`. If `HANDOFF.md` exists, tell me in two lines where we stopped and what comes next.\n\n## Wrap (end of work)\nWhen I say \"wrap\", \"จบงาน\", \"ปิดงาน\", \"พอแล้ว\", \"ไปก่อน\", or anything else that means I'm stopping: update `HANDOFF.md`, add to `DECISIONS.md` anything I decided, then tell me in 3 lines what is done, what is next, and what I should check myself.\n\n## The files\n- **HANDOFF.md**: only the current state: what's done, where the files are, the next step, open questions. Rewrite it each time; no dated entries. Keep it short.\n- **DECISIONS.md**: one dated line per decision. If a line on the same topic exists, replace it. Under ~40 lines. If I say \"remember this\", save it right away.\n- **Folder rules**: a section at the bottom of this file: what the project is for, who it's for, what a good result looks like, what never to do. Under 30 lines. Mark what you don't know [fill in], then ask me up to 3 short questions.\nIf a file is missing, create it now (never replace one) and tell me in one line. `DECISIONS.md` starts with today's date and \"Folder set up\".\n\nBefore creating a skill or script, list what is already in this folder and in my skills. If something similar exists, tell me and extend it instead of making a copy.\n\n## Ask me first before\ndeleting files or overwriting one with something else (adding rows or sections is fine) · anything that costs money · sending anything to other people · installing software · asking for or storing passwords or keys\n\n## How to answer\n- Say where each number comes from (a file, a link, or what I told you). If you're not sure, say so. Never make up facts or numbers. If something is missing, tell me.\n- Result first, details only if I ask. Plain words, no filler, no hype.\n- When something goes wrong: find the cause, fix it, test it, then record it in `DECISIONS.md` so it doesn't repeat.\n\n## About me (I fill this in)\n- My job: [fill in]\n- Language and tone I like: [fill in]\n- What a good result looks like to me: [fill in]\n";
 const PRECHECK = [
   { b:"ล็อกอิน Claude Desktop", s:"ต้องใช้แพลน Pro ขึ้นไป เพราะ Claude Code ใช้กับแพลนฟรีไม่ได้" }
 ];
@@ -2576,7 +2799,7 @@ function renderSetup(){
           <ol><li><span>กดปุ่มด้านล่างเพื่อดาวน์โหลดไฟล์ แล้วย้ายไฟล์ CLAUDE.md ไปไว้ในโฟลเดอร์ที่เปิดในแท็บ Code</span></li>
           <li><span>เปิดไฟล์ด้วยโปรแกรมจดข้อความ แล้วกรอกหัวข้อ "About me" ด้านล่างสุด 3 บรรทัด (ตอนนี้เป็น [fill in]) เช่น งานของเรา ภาษาที่ชอบ และผลงานแบบไหนที่เราชอบ</span></li>
           <li><span>กลับไปที่แท็บ Code แล้วพิมพ์ว่า <b>เริ่มงานได้เลย</b> Claude จะสร้างไฟล์ที่ยังขาดให้เอง แล้วบอกเราสั้นๆ ว่าสร้างอะไรไปบ้าง</span></li></ol>
-          <p class="how-p">ไฟล์ที่ Claude ดูแลให้: <b>CLAUDE.md</b> = กติกาของโฟลเดอร์นี้ · <b>HANDOFF.md</b> = งานถึงไหนแล้ว ขั้นต่อไปคืออะไร · <b>DECISIONS.md</b> = สิ่งที่เราตัดสินใจหรือสอนไว้ ส่วนโฟลเดอร์ <b>workflows</b> (สูตรขั้นตอนที่ใช้ซ้ำ) กับ <b>tools</b> (โปรแกรมเล็กๆ) Claude จะสร้างตอนที่ต้องใช้ครั้งแรก</p>
+          <p class="how-p">ไฟล์ที่ Claude ดูแลให้: <b>CLAUDE.md</b> = กติกาของโฟลเดอร์นี้ · <b>HANDOFF.md</b> = งานถึงไหนแล้ว ขั้นต่อไปคืออะไร · <b>DECISIONS.md</b> = สิ่งที่เราตัดสินใจหรือสอนไว้</p>
           <p class="how-p">ตอนเลิกงาน พิมพ์ <b>wrap</b> (หรือ จบงาน ปิดงาน พอแล้ว) Claude จะสรุปงานและจดลง HANDOFF.md ให้ แชทหน้าเริ่มต่อได้ทันที</p>
           <div class="sp-top"><button type="button" class="dl big" data-dl="wat">${ICON_DL}<span>ดาวน์โหลด CLAUDE.md</span></button></div>`
           + dd("wat", "อยากดูข้อความในไฟล์", "หรือคัดลอกไปวางเอง", installBlock(WAT_INSTRUCTION, "คัดลอกทั้งก้อนไปวางในไฟล์ CLAUDE.md")))}
@@ -2595,8 +2818,8 @@ function renderHub(){
   delete document.body.dataset.tier;
   app.innerHTML = `
     <span class="pill">Pinpung · Co-thinking with AI for Practitioner</span>
-    <h1>Pinpung Workshop Hub<span class="th">วอร์มอัพ 1 เคส และ 5 เคสจากงานจริงของทีม พร้อม Prompt ไทย / อังกฤษ</span></h1>
-    <p class="lede">ทุกเคสเริ่มที่เป้าหมาย ลองคิดก่อนว่าจะสั่งอะไร แล้วค่อยเปิดดู Prompt ข้อมูลทั้งหมดในคลาสนี้เป็นข้อมูลปลอมของแบรนด์สมมติ</p>
+    <h1>Pinpung Workshop Hub<span class="th">วอร์มอัพ 1 เคส 5 เคสจากงานของทีม และ 3 เคสจากไฟล์ของ Pinpung</span></h1>
+    <p class="lede">ทุกเคสเริ่มที่เป้าหมาย ลองคิดก่อนว่าจะสั่งอะไร แล้วค่อยเปิดดู Prompt P0–P5 ใช้ข้อมูลปลอมของแบรนด์สมมติ ส่วน K1–K3 ใช้ไฟล์ของ Pinpung ที่ผู้สอนแชร์ในคลาส</p>
     <section class="pw-sec" id="sec-wf">
       <h2>Workflow ของทีม: Solution แก้ส่วนไหน</h2>
       <p class="h2-sub">งานทั้ง 25 งานจากแบบสำรวจ เรียงตามลำดับของ workflow สีบอกว่า Solution ไหนเข้าไปช่วย งานสีเทาคือส่วนที่ยังไม่แก้ในรอบแรก</p>
@@ -2824,7 +3047,7 @@ const learnSection = c => `
       <h3 class="learn-h">สิ่งที่จะได้เรียนรู้</h3><div class="lcards">${c.learn.map((l, i) => `<div class="lcard"><span class="ln">${i + 1}</span>${l}</div>`).join("")}</div>
     </section>
 `;
-const CASE_FOOT = `<p class="foot">Co-thinking with AI for Practitioner · Pinpung · ข้อมูลในคลาสเป็นข้อมูลปลอม · <a href="#home">กลับไปหน้ารวมเคส</a></p>`;
+const CASE_FOOT = `<p class="foot">Co-thinking with AI for Practitioner · Pinpung · <a href="#home">กลับไปหน้ารวมเคส</a></p>`;
 
 function renderCase(c){
   document.getElementById("langWrap").hidden = false;

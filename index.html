@@ -944,6 +944,12 @@ a.ex.ex-warmup:hover{border-color:var(--ink);background:var(--paper)}
 .sol-i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:var(--c,var(--ink-soft));color:#fff;font-style:normal;font-weight:800;font-size:11px;flex:none;line-height:1}
 .pw-sE .sol-i,.pw-sE.sol-b i{color:var(--paper)}
 .sol-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--c) 11%,var(--paper));padding:2px 8px 2px 3px;border-radius:999px;line-height:1.25}
+/* sidebar menu directory */
+.sd-head{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:4px 10px 10px;margin:0 0 6px;border-bottom:1px solid var(--line);user-select:none}
+.sd-sec{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin:14px 0 4px;padding:0 10px;user-select:none}
+.sd-list a{display:flex;align-items:center;gap:6px;font-size:13px;padding:6px 10px}
+.sd-list .sol-i{width:16px;height:16px;font-size:10px;border-radius:3px}
+.sd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* team workflow (from the proposal) */
 :root{--pwA:#c4122f;--pwB:#5f70d0;--pwC:#7aa51e;--pwD:#12a0c0;--pwF:#e0589b;--pwX:#9a9a9a}
@@ -1032,7 +1038,7 @@ const CASES = [
  {
   "id": "p0",
   "tier": "agency",
-  "group": "warmup",
+  "bucket": "warmup",
   "sol": null,
   "order": 0,
   "code": "P0",
@@ -1155,7 +1161,7 @@ const CASES = [
  {
   "id": "p1",
   "tier": "agency",
-  "group": "practice",
+  "bucket": "practice",
   "sol": "A",
   "order": 1,
   "code": "P1",
@@ -1451,7 +1457,7 @@ const CASES = [
  {
   "id": "p2",
   "tier": "agency",
-  "group": "practice",
+  "bucket": "practice",
   "sol": "D",
   "order": 2,
   "code": "P2",
@@ -1704,7 +1710,7 @@ const CASES = [
  {
   "id": "p3",
   "tier": "agency",
-  "group": "practice",
+  "bucket": "practice",
   "sol": "C",
   "order": 3,
   "code": "P3",
@@ -1961,7 +1967,7 @@ const CASES = [
  {
   "id": "p4",
   "tier": "agency",
-  "group": "practice",
+  "bucket": "practice",
   "sol": "E",
   "order": 4,
   "code": "P4",
@@ -2200,7 +2206,7 @@ const CASES = [
  {
   "id": "p5",
   "tier": "agency",
-  "group": "practice",
+  "bucket": "practice",
   "sol": "F",
   "order": 5,
   "code": "P5",
@@ -2441,7 +2447,7 @@ const CASES = [
  {
   "id": "k1",
   "tier": "agency",
-  "group": "real",
+  "bucket": "real",
   "sol": "B",
   "order": 6,
   "code": "K1",
@@ -2518,7 +2524,7 @@ const CASES = [
  {
   "id": "k2",
   "tier": "agency",
-  "group": "real",
+  "bucket": "real",
   "sol": "A",
   "order": 7,
   "code": "K2",
@@ -2595,7 +2601,7 @@ const CASES = [
  {
   "id": "k3",
   "tier": "agency",
-  "group": "real",
+  "bucket": "real",
   "sol": "A",
   "order": 8,
   "code": "K3",
@@ -2740,7 +2746,7 @@ const driveBtn = (url, label, big) => url
 const SOL_NAME = {"A": "Campaign Tracking", "B": "คัด KOL *", "C": "ประชุม → proposal", "D": "ตรวจ draft", "E": "เช็กเอกสาร", "F": "แดชบอร์ดทีม"};
 function caseCard(c){
   const demo = c.mode === "demo";
-  if (c.group === "warmup") {
+  if (c.bucket === "warmup") {
     return `<a class="ex ex-warmup" href="#${c.id}">
       <span class="ex-code">${esc(c.code)}</span>
       <div class="ex-warmup-body"><h3>${esc(c.title)}</h3><p>${esc(c.titleTh)}</p></div>
@@ -2759,9 +2765,9 @@ const TIER_NOUN = { agency:"cases" };
 function renderTier(t){
   const T = TIERS[t], list = CASES.filter(c => c.tier === t).sort((a,b) => a.order - b.order);
   const mins = list.reduce((n,c) => n + (parseInt(c.minutes, 10) || 0), 0);
-  const warmup = list.filter(c => c.group === "warmup");
-  const practice = list.filter(c => c.group === "practice");
-  const real = list.filter(c => c.group === "real");
+  const warmup = list.filter(c => c.bucket === "warmup");
+  const practice = list.filter(c => c.bucket === "practice");
+  const real = list.filter(c => c.bucket === "real");
   return `<section class="tier tier-${t}" id="tier-${t}">
     <header class="tier-band">
       <span class="tier-icon">${motif(t)}</span>
@@ -3119,7 +3125,8 @@ const learnSection = c => `
 const CASE_FOOT = `<p class="foot">Co-thinking with AI for Practitioner · Pinpung · <a href="#home">กลับไปหน้ารวมเคส</a></p>`;
 
 function renderCase(c){
-  document.getElementById("langWrap").hidden = false;
+  const hasBilingual = c.steps.some(s => s.prompt && s.prompt.en !== s.prompt.th) || (c.system && c.system.prompts && c.system.prompts.some(p => p.en !== p.th));
+  document.getElementById("langWrap").hidden = !hasBilingual;
   document.body.dataset.tier = c.tier || "";
   const labels = stepLabels(c);
   const tabs = c.steps.map((s, i) => stepTab(c, s, i, labels[i])).join("");
@@ -3166,14 +3173,25 @@ function jump(id){
 }
 function renderSide(c, sub){
   const subList = items => items && items.length ? `<ul class="sd-sub">${items.map(x => `<li><button type="button" data-go="${x.id}" title="${esc(x.label)}">${esc(x.label)}</button></li>`).join("")}</ul>` : "";
+  const buckets = [
+    ["warmup", "Warm-up"],
+    ["practice", "Practice Cases"],
+    ["real", "Pinpung Files"],
+  ];
+  const dir = buckets.map(([b, label]) => {
+    const items = CASES.filter(x => x.bucket === b).sort((a, b) => a.order - b.order);
+    if (!items.length) return "";
+    return `<p class="sd-sec">${label}</p><ul class="sd-list">${items.map(x => {
+      const on = c && x.id === c.id;
+      const badge = x.sol ? `<i class="sol-i pw-s${x.sol}">${x.sol}</i>` : "";
+      return `<li><a href="#${x.id}"${on ? ' aria-current="page"' : ""}>${badge}<span class="sd-code">${esc(x.code)}</span><span class="sd-title">${esc(x.title)}</span></a>${on ? subList(sub) : ""}</li>`;
+    }).join("")}</ul>`;
+  }).join("");
   side.innerHTML = `<nav aria-label="เมนู">
+    <div class="sd-head">PINPUNG WORKSHOP</div>
     <a href="#home"${c || location.hash === "#setup" ? "" : ' aria-current="page"'}>หน้าแรก</a>${c ? "" : subList(sub)}
     <a href="#setup" data-setup${!c && location.hash === "#setup" ? ' aria-current="page"' : ""}>Setup</a>
-    ${[["agency", TIERS.agency.en]].map(([t, label]) => `<p class="sd-tier tier-${TIERS[t] ? t : "grid"}">${label}</p>
-    <ul class="sd-list">${CASES.filter(x => TIERS[t] ? x.tier === t && !x.group : x.group === t).sort((a, b) => a.order - b.order).map(x => {
-      const on = c && x.id === c.id;
-      return `<li><a href="#${x.id}"${on ? ' aria-current="page"' : ""}><span class="sd-code">${esc(x.code)}</span>${esc(x.title)}</a>${on ? subList(sub) : ""}</li>`;
-    }).join("")}</ul>`).join("")}
+    ${dir}
   </nav>`;
   side.querySelectorAll("button[data-go]").forEach(b => b.addEventListener("click", () => { closeSide(false); jump(b.dataset.go); }));
   side.querySelectorAll("a").forEach(a => a.addEventListener("click", () => closeSide(false)));

@@ -2424,7 +2424,7 @@ const CASES = [
    "settings": [],
    "files": [],
    "notes": [
-    "โฟลเดอร์ Pinpung - Workshop Files ผู้สอนแชร์ลิงก์ในคลาส",
+    "Template อยู่ในปุ่ม Workshop Files K1–K3 หน้า Setup ส่วนไฟล์ข้อมูลผู้สอนแชร์ลิงก์ในคลาส",
     "ใช้ raw input/ (ไฟล์ KOL Database) และ template/Template 1"
    ]
   },
@@ -2434,7 +2434,8 @@ const CASES = [
     "setup": true,
     "objective": "ให้ Claude เห็นไฟล์ข้อมูลและ Template ในโฟลเดอร์เดียว",
     "todo": [
-     "ดาวน์โหลดโฟลเดอร์ Pinpung - Workshop Files จากลิงก์ที่ผู้สอนแชร์ในคลาส",
+     "ดาวน์โหลด Workshop Files K1–K3 จากปุ่มในหน้า Setup แล้วแตกไฟล์ zip",
+     "ดาวน์โหลดไฟล์ข้อมูลจากลิงก์ที่ผู้สอนแชร์ในคลาส แล้ววางในโฟลเดอร์ raw input",
      "เปิดแอป Claude Desktop ไปที่แท็บ Code (Claude Code) แล้วเลือกโฟลเดอร์นี้"
     ],
     "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท",
@@ -2499,7 +2500,7 @@ const CASES = [
    "settings": [],
    "files": [],
    "notes": [
-    "โฟลเดอร์ Pinpung - Workshop Files ผู้สอนแชร์ลิงก์ในคลาส",
+    "Template อยู่ในปุ่ม Workshop Files K1–K3 หน้า Setup ส่วนไฟล์ข้อมูลผู้สอนแชร์ลิงก์ในคลาส",
     "ใช้ raw input/ (ไฟล์ Campaign Evaluation) และ template/Template 4 (AI-Ready v2)"
    ]
   },
@@ -2509,7 +2510,8 @@ const CASES = [
     "setup": true,
     "objective": "ให้ Claude เห็นไฟล์ข้อมูลและ Template ในโฟลเดอร์เดียว",
     "todo": [
-     "ดาวน์โหลดโฟลเดอร์ Pinpung - Workshop Files จากลิงก์ที่ผู้สอนแชร์ในคลาส",
+     "ดาวน์โหลด Workshop Files K1–K3 จากปุ่มในหน้า Setup แล้วแตกไฟล์ zip",
+     "ดาวน์โหลดไฟล์ข้อมูลจากลิงก์ที่ผู้สอนแชร์ในคลาส แล้ววางในโฟลเดอร์ raw input",
      "เปิดแอป Claude Desktop ไปที่แท็บ Code (Claude Code) แล้วเลือกโฟลเดอร์นี้"
     ],
     "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท",
@@ -2573,7 +2575,7 @@ const CASES = [
    "settings": [],
    "files": [],
    "notes": [
-    "โฟลเดอร์ Pinpung - Workshop Files ผู้สอนแชร์ลิงก์ในคลาส",
+    "Template อยู่ในปุ่ม Workshop Files K1–K3 หน้า Setup ส่วนไฟล์ข้อมูลผู้สอนแชร์ลิงก์ในคลาส",
     "ใช้ template/Template 2, template/Template 4 และ Reference/Font guide.docx"
    ]
   },
@@ -2583,7 +2585,8 @@ const CASES = [
     "setup": true,
     "objective": "ให้ Claude เห็นไฟล์ข้อมูลและ Template ในโฟลเดอร์เดียว",
     "todo": [
-     "ดาวน์โหลดโฟลเดอร์ Pinpung - Workshop Files จากลิงก์ที่ผู้สอนแชร์ในคลาส",
+     "ดาวน์โหลด Workshop Files K1–K3 จากปุ่มในหน้า Setup แล้วแตกไฟล์ zip",
+     "ดาวน์โหลดไฟล์ข้อมูลจากลิงก์ที่ผู้สอนแชร์ในคลาส แล้ววางในโฟลเดอร์ raw input",
      "เปิดแอป Claude Desktop ไปที่แท็บ Code (Claude Code) แล้วเลือกโฟลเดอร์นี้"
     ],
     "expected": "ชื่อโฟลเดอร์ขึ้นในช่องแชท",
@@ -2809,7 +2812,7 @@ function renderSetup(){
   return `<section class="setup" id="sec-setup">
     <h2>Setup <span class="tag need">Start here</span></h2>
     <p class="h2-sub">ทำ 2 ขั้นนี้ให้ครบก่อนเริ่มเคสแรก ถ้าเคสไหนต้องใช้ Skill จะมีวิธีติดตั้งอยู่ในหน้าเคสนั้น</p>
-    <div class="sp-top">${driveBtn(KIT.pinpung, "Pinpung Files (ดาวน์โหลดทั้งชุด .zip)", true)}</div>
+    <div class="sp-top">${driveBtn(KIT.pinpung, "Pinpung Files P0–P5 (.zip)", true)}${driveBtn("downloads/Pinpung-Workshop-Files.zip", "Workshop Files K1–K3: Template (.zip)", true)}</div>
     ${dd("setup", "วิธีการ Set-up", "2 ขั้นตอน", panels)}
   </section>`;
 }
